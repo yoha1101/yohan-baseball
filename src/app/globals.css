@@ -1,26 +1,52 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 @import "tailwindcss";
 
+/*
+  디자인 토큰
+  - paper: 밝은 바탕 (차가운 흰색)
+  - ink: 본문 글자
+  - board: 야구장 전광판 초록
+  - lamp: 전광판 전구 노랑 (강조색은 이것 하나만)
+  - line: 구분선
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3f5f2;
+  --ink: #16211c;
+  --muted: #5b6862;
+  --board: #0f3a2c;
+  --board-line: #1f5442;
+  --lamp: #f5c518;
+  --line: #d5ddd8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-board: var(--board);
+  --color-board-line: var(--board-line);
+  --color-lamp: var(--lamp);
+  --color-line: var(--line);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
