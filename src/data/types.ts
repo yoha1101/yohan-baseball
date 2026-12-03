@@ -35,6 +35,8 @@ export type Stadium = {
   name: L10n;
   /** 지도 앱에서 검색할 때 쓸 키워드 (한국어 장소명이 가장 정확함) */
   mapQuery: string;
+  /** 메인 지도에 찍을 위치 [경도, 위도] */
+  coords: [number, number];
   notice?: L10n;
   /** 마지막으로 정보를 검수한 날짜 (YYYY-MM-DD). 검수 전이면 null */
   lastVerified: string | null;

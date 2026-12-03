@@ -8,12 +8,39 @@ export const stadiums: Stadium[] = [
     cityId: "seoul",
     name: { ko: "잠실 야구장", en: "Jamsil Ballpark" },
     mapQuery: "잠실종합운동장",
+    coords: [127.0719, 37.5122],
     notice: {
-      ko: "기존 잠실야구장은 2026 시즌을 끝으로 철거되고, 2027년부터 LG·두산 홈경기는 바로 옆 잠실 주경기장(대체구장)에서 열립니다. 대체구장 정보는 공식 발표와 시범경기 현장 확인 후 업데이트합니다.",
-      en: "The old Jamsil Baseball Stadium closed after the 2026 season. From 2027, LG and Doosan play home games at the temporary ballpark inside Jamsil Olympic Stadium next door. We will update this guide after the official announcement and our own visit during preseason.",
+      ko: "기존 잠실야구장은 2026 시즌을 끝으로 문을 닫았고, 2027년부터 LG·두산 홈경기는 바로 옆 잠실 주경기장(대체구장)에서 열립니다. 아래 내용은 기존 잠실야구장 기준이에요. 지하철역과 주변 정보는 대체구장에서도 대부분 그대로지만, 좌석과 매장은 달라질 수 있어요. 공식 발표와 시범경기 현장 확인 후 업데이트합니다.",
+      en: "The old Jamsil Baseball Stadium closed after the 2026 season. From 2027, LG and Doosan play home games at the temporary ballpark inside Jamsil Olympic Stadium next door. The guide below is based on the old stadium. Subway and neighborhood tips mostly still apply, but seats and food stands may change. We will update it after the official announcement and our own visit during preseason.",
     },
     lastVerified: null,
-    sections: {},
+    // 초안 (2026-12-03): 기존 잠실야구장 기준, 공개 자료 정리. 대체구장 정보 나오면 교체
+    sections: {
+      access: {
+        ko: "지하철 2호선·9호선 종합운동장역에서 내리면 바로예요. 기존 야구장은 2호선 5·6번 출구 쪽이었어요.\n경기 전후에는 종합운동장역이 매우 붐벼요. 한 정거장 떨어진 2호선 잠실새내역에서 내려 걸어오면 덜 붐벼요.",
+        en: "Get off at Sports Complex Station on Subway Line 2 or Line 9. The old ballpark was right by Exits 5 and 6 on Line 2.\nThe station gets packed before and after games. Getting off one stop away at Jamsilsaenae Station (Line 2) and walking is usually easier.",
+      },
+      parking: {
+        ko: "잠실종합운동장 주차장은 프로야구 경기 날 선불제로 운영됐고, 소형차는 6,000원이었어요.\n다만 2023년부터 종합운동장 일대 공사로 주차장 일부가 막혀 주차면이 1,556면에서 876면으로 줄었고, 2027년부터는 운동장 전체 공사가 이어질 예정이라 주차는 더 어려워요. 대중교통을 이용하세요.",
+        en: "The Jamsil Sports Complex lots charged a flat prepaid fee on game days (6,000 won for a car).\nSince 2023, construction has closed part of the parking, cutting spaces from 1,556 to 876, and more construction across the complex is planned from 2027. Take public transport.",
+      },
+      seats: {
+        ko: "LG와 두산 모두 홈경기 때는 1루 쪽이 홈 응원석이고, 원정팀 팬은 3루 쪽에 앉아요. LG와 두산이 맞붙는 잠실 더비는 양쪽 응원석이 마주 보고 응원해요.\n처음이라면 응원단상 앞 오렌지석에서 응원을 같이 해보는 걸 추천해요. 경기 전체를 한눈에 보고 싶다면 2·3층 네이비석, 조용히 보고 싶다면 3루 쪽이나 네이비석 위쪽이 좋아요.",
+        en: "For both LG and Doosan home games, home fans sit on the first-base side and visiting fans on the third-base side. In the LG vs Doosan \"Jamsil derby\", the two cheering sections face each other across the field.\nFirst time? Try the Orange seats in front of the cheerleading stage and join in. For a full view of the field, pick the Navy seats on the 2nd and 3rd levels. For a quieter game, sit on the third-base side or high up in the Navy section.",
+      },
+      rules: {
+        ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n서울 야구장에서는 플라스틱 응원도구 판매와 반입이 금지돼 있어요.",
+        en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nPlastic cheering sticks are banned at Seoul ballparks.",
+      },
+      food: {
+        ko: "잠실은 치킨, 버거부터 삼겹살 정식까지 먹거리가 다양한 구장으로 유명했어요. 음식은 다회용기에 담아 주니까 다 먹고 반납함에 넣으면 돼요.\n1·2층 매장은 줄이 길어서, 같은 브랜드 매장이 있는 3층에서 사면 기다리는 시간을 줄일 수 있었어요.\n대체구장 매장 구성은 아직 발표되지 않았어요.",
+        en: "Jamsil was known for its wide food choice, from fried chicken and burgers to a grilled pork belly set. Food comes in reusable containers. Drop them in the return bins when you're done.\nLines on the 1st and 2nd levels were long, so fans often bought from the same brands' stands on the 3rd level.\nThe food lineup at the temporary ballpark hasn't been announced yet.",
+      },
+      tips: {
+        ko: "잠실 경기는 주말이 아니어도 매진되는 경우가 많아요. 현장 구매만 믿지 말고 미리 예매하세요.\n잠실 더비 날에는 경기 2시간 전부터 구장 주변이 붐비니 여유 있게 도착하세요.",
+        en: "Jamsil games often sell out, even on weekdays. Don't count on buying at the gate. Book ahead.\nOn Jamsil derby days, the area fills up about two hours before the game, so arrive early.",
+      },
+    },
   },
   {
     slug: "gocheok",
@@ -21,6 +48,7 @@ export const stadiums: Stadium[] = [
     cityId: "seoul",
     name: { ko: "고척스카이돔", en: "Gocheok Sky Dome" },
     mapQuery: "고척스카이돔",
+    coords: [126.867, 37.4982],
     lastVerified: null,
     // 초안 (2026-12-03): 서울시설공단·서울시 공개 자료 기준. 요한 검수 후 lastVerified 입력
     sections: {
@@ -56,6 +84,7 @@ export const stadiums: Stadium[] = [
     cityId: "incheon",
     name: { ko: "인천 SSG랜더스필드", en: "Incheon SSG Landers Field" },
     mapQuery: "인천SSG랜더스필드",
+    coords: [126.6932, 37.437],
     lastVerified: null,
     sections: {},
   },
@@ -65,6 +94,7 @@ export const stadiums: Stadium[] = [
     cityId: "suwon",
     name: { ko: "수원 KT위즈파크", en: "Suwon KT Wiz Park" },
     mapQuery: "수원KT위즈파크",
+    coords: [127.0097, 37.2997],
     lastVerified: null,
     sections: {},
   },
@@ -74,6 +104,7 @@ export const stadiums: Stadium[] = [
     cityId: "daejeon",
     name: { ko: "대전 한화생명볼파크", en: "Daejeon Hanwha Life Ballpark" },
     mapQuery: "대전한화생명볼파크",
+    coords: [127.4291, 36.3165],
     lastVerified: null,
     sections: {},
   },
@@ -83,6 +114,7 @@ export const stadiums: Stadium[] = [
     cityId: "daegu",
     name: { ko: "대구 삼성라이온즈파크", en: "Daegu Samsung Lions Park" },
     mapQuery: "대구삼성라이온즈파크",
+    coords: [128.6814, 35.8411],
     lastVerified: null,
     sections: {},
   },
@@ -92,6 +124,7 @@ export const stadiums: Stadium[] = [
     cityId: "changwon",
     name: { ko: "창원NC파크", en: "Changwon NC Park" },
     mapQuery: "창원NC파크",
+    coords: [128.5823, 35.2225],
     lastVerified: null,
     sections: {},
   },
@@ -101,6 +134,7 @@ export const stadiums: Stadium[] = [
     cityId: "busan",
     name: { ko: "사직야구장", en: "Sajik Baseball Stadium" },
     mapQuery: "사직야구장",
+    coords: [129.0615, 35.194],
     lastVerified: null,
     sections: {},
   },
@@ -110,6 +144,7 @@ export const stadiums: Stadium[] = [
     cityId: "gwangju",
     name: { ko: "광주-기아 챔피언스필드", en: "Gwangju-Kia Champions Field" },
     mapQuery: "광주기아챔피언스필드",
+    coords: [126.8889, 35.1682],
     lastVerified: null,
     sections: {},
   },

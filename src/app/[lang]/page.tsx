@@ -6,6 +6,7 @@ import { stadiumsInCity } from "@/data/stadiums";
 import { teams, teamsAtStadium } from "@/data/teams";
 import { getDictionary } from "@/i18n/dictionaries";
 import TeamDot from "@/components/TeamDot";
+import KoreaMap from "@/components/KoreaMap";
 
 const regionOrder: City["region"][] = ["capital", "chungcheong", "yeongnam", "honam"];
 
@@ -21,7 +22,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <p className="mt-3 max-w-xl text-lg text-muted">{t.home.lead}</p>
       </section>
 
-      {/* 전광판: 도시 → 구장 → 홈팀 */}
+      {/* 전광판: 왼쪽은 대한민국 지도, 오른쪽은 같은 내용의 목록 */}
       <section id="cities" aria-label={t.home.boardCaption} className="scroll-mt-6 overflow-hidden rounded-lg bg-board text-white shadow-[inset_0_0_0_6px_#0b2c21]">
         <div className="flex items-center justify-between border-b border-board-line px-5 py-3 text-sm text-white/60">
           <span>{t.home.boardCaption}</span>
@@ -32,42 +33,50 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </span>
         </div>
 
-        {regionOrder.map((region) => {
-          const regionCities = cities.filter((c) => c.region === region);
-          return (
-            <div key={region}>
-              <p className="border-b border-board-line px-5 pt-4 pb-1 text-xs text-white/50">{t.regions[region]}</p>
-              <ul>
-                {regionCities.map((city) =>
-                  stadiumsInCity(city.id).map((stadium, i) => {
-                    const home = teamsAtStadium(stadium.slug);
-                    return (
-                      <li key={stadium.slug} className="border-b border-board-line last:border-b-0">
-                        <Link
-                          href={`/${lang}/stadiums/${stadium.slug}/`}
-                          className="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-1 px-5 py-4 hover:bg-board-line sm:grid-cols-[7rem_1fr_16rem] sm:items-center"
-                        >
-                          <span className={`text-2xl font-extrabold text-lamp sm:text-3xl ${i > 0 ? "opacity-0" : ""}`}>
-                            {city.name[lang]}
-                          </span>
-                          <span className="font-semibold sm:text-lg">{stadium.name[lang]}</span>
-                          <span className="col-start-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/80 sm:col-start-3">
-                            {home.map((team) => (
-                              <span key={team.slug} className="inline-flex items-center gap-1.5">
-                                <TeamDot color={team.color} />
-                                {team.name[lang]}
+        <div className="grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="border-b border-board-line md:border-r md:border-b-0">
+            <KoreaMap lang={lang} label={t.home.mapLabel} />
+          </div>
+
+          <div>
+            {regionOrder.map((region) => {
+              const regionCities = cities.filter((c) => c.region === region);
+              return (
+                <div key={region}>
+                  <p className="border-b border-board-line px-5 pt-3 pb-1 text-xs text-white/50">{t.regions[region]}</p>
+                  <ul>
+                    {regionCities.map((city) =>
+                      stadiumsInCity(city.id).map((stadium, i) => {
+                        const home = teamsAtStadium(stadium.slug);
+                        return (
+                          <li key={stadium.slug} className="border-b border-board-line last:border-b-0">
+                            <Link
+                              href={`/${lang}/stadiums/${stadium.slug}/`}
+                              className="grid grid-cols-[4.5rem_1fr] gap-x-3 px-5 py-3 hover:bg-board-line"
+                            >
+                              <span className={`text-lg font-extrabold text-lamp ${i > 0 ? "invisible" : ""}`}>{city.name[lang]}</span>
+                              <span>
+                                <span className="block font-semibold">{stadium.name[lang]}</span>
+                                <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-white/75">
+                                  {home.map((team) => (
+                                    <span key={team.slug} className="inline-flex items-center gap-1.5">
+                                      <TeamDot color={team.color} />
+                                      {team.name[lang]}
+                                    </span>
+                                  ))}
+                                </span>
                               </span>
-                            ))}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  }),
-                )}
-              </ul>
-            </div>
-          );
-        })}
+                            </Link>
+                          </li>
+                        );
+                      }),
+                    )}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       <section className="mt-14">
