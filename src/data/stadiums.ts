@@ -127,8 +127,8 @@ export const stadiums: Stadium[] = [
         en: "There's no subway station right at the ballpark. From Suwon Station or Sungkyunkwan University Station (Line 1), take a city bus for 15 to 20 minutes. Bus 19 runs from the nearest station, Hwaseo, but not often.\nFrom Seoul, express buses 7770 (from Sadang) and 3000 (from Gangnam) stop outside the ballpark.",
       },
       seats: {
-        ko: "관람석은 약 1만 8,700석이에요. 익사이팅석, 커플석, 패밀리석, 외야 잔디 자유석, 5층 캠핑존처럼 독특한 좌석이 많아요.",
-        en: "The ballpark seats about 18,700. Look out for unusual options like the Exciting seats, couple and family seats, the outfield grass area and the 5th-level camping zone.",
+        ko: "관람석은 약 1만 8,700석이에요. 홈팀 KT 응원석은 1루 쪽, 원정팀은 3루 쪽이에요.\n익사이팅석, 커플석, 패밀리석, 외야 잔디 자유석, 5층 캠핑존처럼 독특한 좌석이 많아요.",
+        en: "The ballpark seats about 18,700. KT fans sit on the first-base side, visiting fans on the third-base side.\nLook out for unusual options like the Exciting seats, couple and family seats, the outfield grass area and the 5th-level camping zone.",
       },
       rules: { ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n구장별 세부 규정은 구단 공지를 확인하세요.", en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nCheck the team's notices for ballpark-specific rules." },
       food: {
@@ -226,8 +226,8 @@ export const stadiums: Stadium[] = [
         en: "Parking gets very tight when other events are on at the sports complex. Public transport is recommended.",
       },
       seats: {
-        ko: "2019년 문을 연 구장으로, 내야석 첫 줄이 그라운드와 같은 높이에서 시작해서 선수들을 아주 가까이 볼 수 있어요.\n주말에는 돗자리를 펴고 보는 외야 잔디석, 평일에는 바비큐존과 스카이박스가 인기예요.",
-        en: "Opened in 2019, the first infield row sits level with the field, so you're very close to the players.\nThe outfield grass (bring a mat) is popular on weekends, and the barbecue zone and sky boxes on weekdays.",
+        ko: "2019년 문을 연 구장이에요. 홈팀 NC 응원석은 1루 쪽, 원정팀은 3루 쪽이에요.\n내야석 첫 줄이 그라운드와 같은 높이에서 시작해서 선수들을 아주 가까이 볼 수 있어요.\n주말에는 돗자리를 펴고 보는 외야 잔디석, 평일에는 바비큐존과 스카이박스가 인기예요.",
+        en: "Opened in 2019. NC fans sit on the first-base side, visiting fans on the third-base side.\nThe first infield row sits level with the field, so you're very close to the players.\nThe outfield grass (bring a mat) is popular on weekends, and the barbecue zone and sky boxes on weekdays.",
       },
       rules: { ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n구장별 세부 규정은 구단 공지를 확인하세요.", en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nCheck the team's notices for ballpark-specific rules." },
       food: {
@@ -251,8 +251,8 @@ export const stadiums: Stadium[] = [
         en: "Take Busan Metro Line 3 to Sajik or Sports Complex Station and walk from there.",
       },
       seats: {
-        ko: "관람석은 약 2만 4,500석이에요. 내야와 외야 통로가 이어져 있어 이동이 편해요.\n외야석과 중앙 상단석은 가격이 저렴한 편이고, 1루 테이블석도 있어요. 햇빛을 가릴 곳이 적어서 낮 경기는 꽤 더워요.",
-        en: "The ballpark seats about 24,500, and the infield and outfield concourses connect.\nOutfield and upper center seats are the cheapest, and there are table seats on the first-base side. There's little shade, so day games get hot.",
+        ko: "관람석은 약 2만 4,500석이에요. 홈팀 롯데 응원석은 1루 쪽, 원정팀은 3루 쪽이에요.\n내야와 외야 통로가 이어져 있어 이동이 편해요.\n외야석과 중앙 상단석은 가격이 저렴한 편이고, 1루 테이블석도 있어요. 햇빛을 가릴 곳이 적어서 낮 경기는 꽤 더워요.",
+        en: "The ballpark seats about 24,500. Lotte fans sit on the first-base side, visiting fans on the third-base side.\nThe infield and outfield concourses connect.\nOutfield and upper center seats are the cheapest, and there are table seats on the first-base side. There's little shade, so day games get hot.",
       },
       rules: { ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n구장별 세부 규정은 구단 공지를 확인하세요.", en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nCheck the team's notices for ballpark-specific rules." },
       food: {
@@ -280,8 +280,8 @@ export const stadiums: Stadium[] = [
         en: "There's no subway at the ballpark. City buses such as Maewol 16, Unlim 51 and Cheomdan 95 stop outside. Coming by KTX, take a bus or taxi from Gwangju Songjeong Station.",
       },
       seats: {
-        ko: "관람석은 약 2만 500석이에요. 국내 첫 개방형 구장이라 매점에 줄 서 있는 동안에도 경기를 볼 수 있어요.\n홈플레이트와 중앙 관람석 맨 앞줄 사이가 18.5m로 국내에서 가장 가까워요. 좌석 이름이 K9, K8, K5처럼 KIA 차 이름으로 돼 있어요.",
-        en: "The ballpark seats about 20,500. As Korea's first open-concourse ballpark, you can keep watching the game while you queue for food.\nThe front row behind home plate is just 18.5 m from the plate, the closest in Korea. Seat sections are named after KIA cars, like K9, K8 and K5.",
+        ko: "관람석은 약 2만 500석이에요. 대구와 함께 홈팀이 3루 쪽을 쓰는 구장이라, KIA 응원석은 3루 쪽, 원정팀은 1루 쪽이에요.\n국내 첫 개방형 구장이라 매점에 줄 서 있는 동안에도 경기를 볼 수 있어요.\n홈플레이트와 중앙 관람석 맨 앞줄 사이가 18.5m로 국내에서 가장 가까워요. 좌석 이름이 K9, K8, K5처럼 KIA 차 이름으로 돼 있어요.",
+        en: "The ballpark seats about 20,500. Like Daegu, the home team uses the third-base side here: KIA fans sit on the third-base side, visiting fans on the first-base side.\nAs Korea's first open-concourse ballpark, you can keep watching the game while you queue for food.\nThe front row behind home plate is just 18.5 m from the plate, the closest in Korea. Seat sections are named after KIA cars, like K9, K8 and K5.",
       },
       rules: { ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n구장별 세부 규정은 구단 공지를 확인하세요.", en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nCheck the team's notices for ballpark-specific rules." },
       food: {
