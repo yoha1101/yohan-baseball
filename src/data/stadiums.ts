@@ -49,6 +49,7 @@ export const stadiums: Stadium[] = [
     name: { ko: "고척스카이돔", en: "Gocheok Sky Dome" },
     mapQuery: "고척스카이돔",
     coords: [126.867, 37.4982],
+    seatView: true,
     lastVerified: null,
     // 초안 (2026-12-03): 서울시설공단·서울시 공개 자료 기준. 요한 검수 후 lastVerified 입력
     sections: {

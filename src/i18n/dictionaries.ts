@@ -36,6 +36,16 @@ const ko = {
       tips: "직관 꿀팁",
     },
   },
+  seatView: {
+    title: "좌석 시야 미리보기 (베타)",
+    lead: "구역을 누르면 그 자리에 앉았을 때 보이는 모습으로 이동해요.",
+    overview: "전체 보기",
+    hint: "드래그해서 돌려보고, 관중석을 눌러보세요",
+    seatHint: "드래그해서 고개를 돌려보세요",
+    disclaimer: "실제 도면이 아닌 단순화한 모형이에요. 좌석 위치와 시야는 실제와 다를 수 있어요.",
+    levels: { 1: "1층", 2: "2층", 3: "3층", 4: "4층" },
+    noWebgl: "이 브라우저에서는 3D 화면을 표시할 수 없어요.",
+  },
   team: {
     city: "연고지",
     homeStadium: "홈구장",
@@ -101,6 +111,16 @@ const en: Dictionary = {
       food: "Food",
       tips: "Tips",
     },
+  },
+  seatView: {
+    title: "Seat view preview (beta)",
+    lead: "Pick a section to see roughly what the field looks like from there.",
+    overview: "Full view",
+    hint: "Drag to rotate, then tap a section",
+    seatHint: "Drag to look around",
+    disclaimer: "This is a simplified model, not an official seating chart. Actual seat positions and views may differ.",
+    levels: { 1: "Level 1", 2: "Level 2", 3: "Level 3", 4: "Level 4" },
+    noWebgl: "Your browser can't show the 3D view.",
   },
   team: {
     city: "Home city",

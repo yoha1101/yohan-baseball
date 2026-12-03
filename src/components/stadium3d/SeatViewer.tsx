@@ -1,0 +1,435 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import type { Locale } from "@/data/types";
+import { BOWL_CENTER, FIELD, TIERS, ZONES, bowlRadius, seatPoint, type Zone } from "./gocheokModel";
+
+type Labels = {
+  title: string;
+  lead: string;
+  overview: string;
+  hint: string;
+  seatHint: string;
+  disclaimer: string;
+  levels: Record<1 | 2 | 3 | 4, string>;
+  noWebgl: string;
+};
+
+const COLORS = {
+  bg: 0x0f3a2c,
+  concourse: 0x1b2d26,
+  foul: 0x2f6b3f,
+  fair: 0x3b8248,
+  dirt: 0xa0704a,
+  line: 0xf3f5f2,
+  wall: 0x1a2f5a,
+  pole: 0xf5c518,
+  tiers: { 1: 0x6f7f8c, 2: 0x637381, 3: 0x586876, 4: 0x4e5d6a } as Record<number, number>,
+  hover: 0xc9d3db,
+  selected: 0x9aa9b4,
+};
+
+const OVERVIEW_POS = new THREE.Vector3(150, 135, 95);
+const OVERVIEW_TARGET = new THREE.Vector3(BOWL_CENTER.x, 0, BOWL_CENTER.z);
+const FIELD_FOCUS = new THREE.Vector3(0, 1, -22); // 마운드와 홈 사이
+
+/** 관중석 한 구역: 안쪽 가장자리에서 바깥쪽으로 올라가는 경사면 + 앞면 벽 */
+function buildZoneGeometry(zone: Zone) {
+  const tier = TIERS[zone.level];
+  const steps = Math.max(8, Math.round(Math.abs(zone.phi[1] - zone.phi[0]) / 3));
+  const pos: number[] = [];
+  const idx: number[] = [];
+  const front = Math.max(0, tier.y0 - 2.5);
+  for (let i = 0; i <= steps; i++) {
+    const phi = zone.phi[0] + ((zone.phi[1] - zone.phi[0]) * i) / steps;
+    const rad = (phi * Math.PI) / 180;
+    const r = bowlRadius(phi);
+    const s = Math.sin(rad);
+    const c = Math.cos(rad);
+    const p = (dr: number, y: number) => pos.push(BOWL_CENTER.x + (r + dr) * s, y, BOWL_CENTER.z + (r + dr) * c);
+    p(tier.dr0, front); // 0: 앞면 아래
+    p(tier.dr0, tier.y0); // 1: 앞쪽 가장자리
+    p(tier.dr1, tier.y1); // 2: 뒤쪽 가장자리
+    p(tier.dr1, tier.y1 + (zone.level === 4 ? 5 : 0)); // 3: 맨 위층 뒤 벽
+    if (i < steps) {
+      const a = i * 4;
+      const b = (i + 1) * 4;
+      idx.push(a + 1, b + 1, a + 2, b + 1, b + 2, a + 2); // 좌석 경사면
+      idx.push(a, b, a + 1, b, b + 1, a + 1); // 앞면 벽
+      if (zone.level === 4) idx.push(a + 2, b + 2, a + 3, b + 2, b + 3, a + 3); // 뒤 벽
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** 페어 지역 모양 (홈 → 우측 폴 → 중앙 → 좌측 폴) */
+function fairShape() {
+  const pole = FIELD.foulLine / Math.SQRT2;
+  const s = new THREE.Shape();
+  s.moveTo(0, 0);
+  s.lineTo(pole, pole);
+  s.quadraticCurveTo(0, 2 * FIELD.center - pole, -pole, pole);
+  s.lineTo(0, 0);
+  return s;
+}
+
+function flat(geometry: THREE.BufferGeometry, color: number, y: number) {
+  const m = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = y;
+  return m;
+}
+
+function buildScene(scene: THREE.Scene) {
+  scene.background = new THREE.Color(COLORS.bg);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334433, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+  sun.position.set(60, 120, 40);
+  scene.add(sun);
+
+  // 바닥과 파울 지역
+  const concourse = flat(new THREE.CircleGeometry(220, 64), COLORS.concourse, -0.05);
+  concourse.position.set(BOWL_CENTER.x, -0.05, BOWL_CENTER.z);
+  scene.add(concourse);
+  const foulShape = new THREE.Shape();
+  for (let i = 0; i <= 72; i++) {
+    const phi = (i / 72) * 360;
+    const rad = (phi * Math.PI) / 180;
+    const r = bowlRadius(phi);
+    const x = BOWL_CENTER.x + r * Math.sin(rad);
+    const y = -(BOWL_CENTER.z + r * Math.cos(rad)); // 도형의 y는 화면의 -z
+    if (i === 0) foulShape.moveTo(x, y);
+    else foulShape.lineTo(x, y);
+  }
+  scene.add(flat(new THREE.ShapeGeometry(foulShape), COLORS.foul, 0));
+  scene.add(flat(new THREE.ShapeGeometry(fairShape(), 48), COLORS.fair, 0.02));
+
+  // 마운드·베이스·홈 주변 흙
+  const b = FIELD.basePath / Math.SQRT2;
+  const dirt: [number, number, number][] = [
+    [0, 0, 4.2],
+    [b, b, 2],
+    [0, 2 * b, 2],
+    [-b, b, 2],
+    [0, 18.44, 2.7],
+  ];
+  dirt.forEach(([x, y, r]) => {
+    const m = flat(new THREE.CircleGeometry(r, 32), COLORS.dirt, 0.04);
+    m.position.set(x, 0.04, -y);
+    scene.add(m);
+  });
+
+  // 파울 라인과 베이스 라인
+  const pole = FIELD.foulLine / Math.SQRT2;
+  const lineMat = new THREE.LineBasicMaterial({ color: COLORS.line });
+  const addLine = (pts: [number, number][]) => {
+    const g = new THREE.BufferGeometry().setFromPoints(pts.map(([x, y]) => new THREE.Vector3(x, 0.07, -y)));
+    scene.add(new THREE.Line(g, lineMat));
+  };
+  addLine([[pole, pole], [0, 0], [-pole, pole]]);
+  addLine([[b, b], [0, 2 * b], [-b, b]]);
+
+  // 외야 펜스
+  const wallPts: THREE.Vector3[] = [];
+  const curve = new THREE.QuadraticBezierCurve(
+    new THREE.Vector2(pole, pole),
+    new THREE.Vector2(0, 2 * FIELD.center - pole),
+    new THREE.Vector2(-pole, pole),
+  );
+  curve.getPoints(40).forEach((p) => wallPts.push(new THREE.Vector3(p.x, 0, -p.y)));
+  const wallPos: number[] = [];
+  const wallIdx: number[] = [];
+  wallPts.forEach((p, i) => {
+    wallPos.push(p.x, 0, p.z, p.x, 4, p.z);
+    if (i < wallPts.length - 1) {
+      const a = i * 2;
+      wallIdx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1);
+    }
+  });
+  const wallGeo = new THREE.BufferGeometry();
+  wallGeo.setAttribute("position", new THREE.Float32BufferAttribute(wallPos, 3));
+  wallGeo.setIndex(wallIdx);
+  wallGeo.computeVertexNormals();
+  scene.add(new THREE.Mesh(wallGeo, new THREE.MeshLambertMaterial({ color: COLORS.wall, side: THREE.DoubleSide })));
+
+  // 파울 폴
+  [pole, -pole].forEach((x) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 22, 8), new THREE.MeshLambertMaterial({ color: COLORS.pole }));
+    m.position.set(x, 11, -pole);
+    scene.add(m);
+  });
+
+  // 외야 전광판
+  const board = new THREE.Mesh(
+    new THREE.BoxGeometry(40, 12, 1.5),
+    new THREE.MeshBasicMaterial({ color: 0x0b0f0d }),
+  );
+  const br = bowlRadius(180) + 26;
+  board.position.set(BOWL_CENTER.x, 24, BOWL_CENTER.z - br);
+  scene.add(board);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(36, 9), new THREE.MeshBasicMaterial({ color: 0x1f5442 }));
+  glow.position.set(BOWL_CENTER.x, 24, BOWL_CENTER.z - br + 0.8);
+  scene.add(glow);
+
+  // 돔 지붕 (높이 약 67m, 뼈대만 흐리게)
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(150, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.05, depthWrite: false }),
+  );
+  dome.scale.y = 0.45;
+  dome.position.set(BOWL_CENTER.x, 0, BOWL_CENTER.z);
+  dome.raycast = () => {};
+  scene.add(dome);
+}
+
+/** 버튼에는 층 이름을 빼고 보여준다 ("1층 포수 뒤" → "포수 뒤") */
+const shortName = (name: string) => {
+  const s = name.replace(/^\d층 |^Level \d, /, "");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Labels }) {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const apiRef = useRef<{ fly: (zone: Zone | null) => void } | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [webgl, setWebgl] = useState(true);
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch {
+      setWebgl(false);
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    mount.appendChild(renderer.domElement);
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.touchAction = "none";
+
+    const scene = new THREE.Scene();
+    buildScene(scene);
+
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 1200);
+    camera.position.copy(OVERVIEW_POS);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(OVERVIEW_TARGET);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI / 2.05;
+    controls.minDistance = 30;
+    controls.maxDistance = 420;
+    controls.update();
+
+    // 구역 메시
+    const meshes = new Map<string, THREE.Mesh>();
+    ZONES.forEach((zone) => {
+      const mat = new THREE.MeshLambertMaterial({ color: COLORS.tiers[zone.level], side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(buildZoneGeometry(zone), mat);
+      mesh.userData.zoneId = zone.id;
+      meshes.set(zone.id, mesh);
+      scene.add(mesh);
+    });
+
+    let selectedId: string | null = null;
+    let hoverId: string | null = null;
+    const paint = () => {
+      meshes.forEach((mesh, id) => {
+        const zone = ZONES.find((z) => z.id === id)!;
+        const color = id === selectedId ? COLORS.selected : id === hoverId ? COLORS.hover : COLORS.tiers[zone.level];
+        (mesh.material as THREE.MeshLambertMaterial).color.setHex(color);
+      });
+    };
+
+    const resize = () => {
+      const w = mount.clientWidth;
+      const h = Math.round(w < 640 ? w * 1.05 : w * 0.58);
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(mount);
+
+    // 카메라 이동
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let flight: { from: THREE.Vector3; to: THREE.Vector3; tFrom: THREE.Vector3; tTo: THREE.Vector3; start: number; seat: boolean } | null = null;
+
+    const fly = (zone: Zone | null) => {
+      selectedId = zone?.id ?? null;
+      paint();
+      let to: THREE.Vector3;
+      let tTo: THREE.Vector3;
+      if (zone) {
+        const s = seatPoint(zone);
+        to = new THREE.Vector3(s.x, s.y, s.z);
+        // 좌석에서 그라운드를 바라보는 방향으로 아주 가까운 점을 중심으로 돌면 "고개 돌리기"처럼 느껴진다
+        const dir = FIELD_FOCUS.clone().sub(to).normalize();
+        tTo = to.clone().add(dir.multiplyScalar(0.6));
+        controls.enableZoom = false;
+        controls.enablePan = false;
+        controls.rotateSpeed = -0.35;
+        controls.minDistance = 0;
+        controls.maxPolarAngle = Math.PI;
+      } else {
+        to = OVERVIEW_POS.clone();
+        tTo = OVERVIEW_TARGET.clone();
+        controls.enableZoom = true;
+        controls.enablePan = true;
+        controls.rotateSpeed = 1;
+        controls.minDistance = 30;
+        controls.maxPolarAngle = Math.PI / 2.05;
+      }
+      if (reduce) {
+        camera.position.copy(to);
+        controls.target.copy(tTo);
+        controls.update();
+        return;
+      }
+      flight = { from: camera.position.clone(), to, tFrom: controls.target.clone(), tTo, start: performance.now(), seat: !!zone };
+    };
+    apiRef.current = { fly };
+
+    // 클릭(드래그가 아닐 때)으로 구역 선택
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const pick = (ev: PointerEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects([...meshes.values()], false)[0];
+      return (hit?.object.userData.zoneId as string | undefined) ?? null;
+    };
+    let down: { x: number; y: number } | null = null;
+    const onDown = (ev: PointerEvent) => (down = { x: ev.clientX, y: ev.clientY });
+    const onUp = (ev: PointerEvent) => {
+      if (!down) return;
+      const moved = Math.hypot(ev.clientX - down.x, ev.clientY - down.y);
+      down = null;
+      if (moved > 6) return;
+      const id = pick(ev);
+      if (id) setSelected(id);
+    };
+    const onMove = (ev: PointerEvent) => {
+      if (ev.pointerType !== "mouse" || flight) return;
+      const id = pick(ev);
+      if (id !== hoverId) {
+        hoverId = id;
+        renderer.domElement.style.cursor = id ? "pointer" : "grab";
+        paint();
+      }
+    };
+    renderer.domElement.addEventListener("pointerdown", onDown);
+    renderer.domElement.addEventListener("pointerup", onUp);
+    renderer.domElement.addEventListener("pointermove", onMove);
+
+    let raf = 0;
+    const tick = (now: number) => {
+      if (flight) {
+        const t = Math.min(1, (now - flight.start) / 1100);
+        const k = ease(t);
+        camera.position.lerpVectors(flight.from, flight.to, k);
+        controls.target.lerpVectors(flight.tFrom, flight.tTo, k);
+        if (t >= 1) flight = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      controls.dispose();
+      renderer.domElement.removeEventListener("pointerdown", onDown);
+      renderer.domElement.removeEventListener("pointerup", onUp);
+      renderer.domElement.removeEventListener("pointermove", onMove);
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh || o instanceof THREE.Line) {
+          o.geometry.dispose();
+          const m = o.material as THREE.Material | THREE.Material[];
+          (Array.isArray(m) ? m : [m]).forEach((x) => x.dispose());
+        }
+      });
+      renderer.dispose();
+      mount.removeChild(renderer.domElement);
+      apiRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    apiRef.current?.fly(ZONES.find((z) => z.id === selected) ?? null);
+  }, [selected]);
+
+  const zone = ZONES.find((z) => z.id === selected);
+  const levels: (1 | 2 | 3 | 4)[] = [1, 2, 3, 4];
+
+  return (
+    <section aria-labelledby="seat-view" className="mb-6 overflow-hidden rounded-lg bg-board text-white">
+      <div className="px-5 pt-5">
+        <h2 id="seat-view" className="text-lg font-bold">{labels.title}</h2>
+        <p className="mt-1 text-sm text-white/70">{labels.lead}</p>
+      </div>
+
+      <div className="relative mt-4">
+        {webgl ? (
+          <div ref={mountRef} className="w-full" />
+        ) : (
+          <p className="px-5 py-10 text-white/70">{labels.noWebgl}</p>
+        )}
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3">
+          <p className="rounded bg-black/40 px-2 py-1 text-xs text-white/85">{zone ? labels.seatHint : labels.hint}</p>
+          {zone && (
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              className="pointer-events-auto rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink hover:bg-lamp"
+            >
+              {labels.overview}
+            </button>
+          )}
+        </div>
+        {zone && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10">
+            <p className="text-lg font-bold">{zone.name[lang]}</p>
+            {zone.note && <p className="text-sm text-white/80">{zone.note[lang]}</p>}
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-3 px-5 py-4">
+        {levels.map((level) => (
+          <div key={level} className="flex flex-wrap items-center gap-2">
+            <span className="w-12 shrink-0 text-xs text-white/55">{labels.levels[level]}</span>
+            {ZONES.filter((z) => z.level === level).map((z) => (
+              <button
+                key={z.id}
+                type="button"
+                aria-pressed={selected === z.id}
+                onClick={() => setSelected(z.id)}
+                className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+                  selected === z.id ? "bg-lamp text-ink" : "bg-white/10 text-white hover:bg-white/20"
+                }`}
+              >
+                {shortName(z.name[lang])}
+              </button>
+            ))}
+          </div>
+        ))}
+        <p className="pt-1 text-xs text-white/50">{labels.disclaimer}</p>
+      </div>
+    </section>
+  );
+}

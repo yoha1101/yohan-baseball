@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import GuideSection from "@/components/GuideSection";
 import VerifiedNote from "@/components/VerifiedNote";
 import TeamDot from "@/components/TeamDot";
+import SeatViewer from "@/components/stadium3d/SeatViewer";
 
 export const dynamicParams = false;
 
@@ -71,6 +72,8 @@ export default async function StadiumPage({ params }: PageProps<"/[lang]/stadium
           <p className="max-w-prose">{stadium.notice[lang]}</p>
         </aside>
       )}
+
+      {stadium.seatView && <SeatViewer lang={lang} labels={t.seatView} />}
 
       <section aria-labelledby="directions" className="mb-4 rounded-lg bg-board p-5 text-white">
         <h2 id="directions" className="text-lg font-bold">{t.stadium.directions}</h2>
