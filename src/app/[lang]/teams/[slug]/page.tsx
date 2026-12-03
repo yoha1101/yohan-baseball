@@ -8,6 +8,7 @@ import { getCity } from "@/data/cities";
 import { getDictionary } from "@/i18n/dictionaries";
 import GuideSection from "@/components/GuideSection";
 import VerifiedNote from "@/components/VerifiedNote";
+import TicketBox from "@/components/TicketBox";
 
 export const dynamicParams = false;
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/teams/[slu
   return { title: team.name[lang] };
 }
 
-const sectionOrder: TeamSectionKey[] = ["history", "mascot", "cheering", "songs"];
+const sectionOrder: TeamSectionKey[] = ["history", "mascot", "cheering"];
 
 export default async function TeamPage({ params }: PageProps<"/[lang]/teams/[slug]">) {
   const { lang, slug } = await params;
@@ -64,15 +65,24 @@ export default async function TeamPage({ params }: PageProps<"/[lang]/teams/[slu
         </div>
       </header>
 
+      <TicketBox teams={[team]} lang={lang} />
+
       {sectionOrder.map((key) => (
-        <GuideSection
-          key={key}
-          id={key}
-          lang={lang}
-          title={t.team.sections[key]}
-          body={team.sections[key]}
-          note={key === "songs" ? t.team.songsNote : undefined}
-        />
+        <GuideSection key={key} id={key} lang={lang} title={t.team.sections[key]} body={team.sections[key]}>
+          {key === "cheering" && (
+            <div className="mt-4">
+              <a
+                href={team.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-board"
+              >
+                {t.team.youtube}
+              </a>
+              <p className="mt-2 text-sm text-muted">{t.team.cheeringNote}</p>
+            </div>
+          )}
+        </GuideSection>
       ))}
     </main>
   );

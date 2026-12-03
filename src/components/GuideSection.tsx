@@ -8,12 +8,14 @@ export default function GuideSection({
   body,
   lang,
   note,
+  children,
 }: {
   id: string;
   title: string;
   body: L10n | null | undefined;
   lang: Locale;
   note?: string;
+  children?: React.ReactNode;
 }) {
   const t = getDictionary(lang);
   return (
@@ -30,6 +32,7 @@ export default function GuideSection({
           {t.status.pendingBody}
         </p>
       )}
+      {children}
     </section>
   );
 }

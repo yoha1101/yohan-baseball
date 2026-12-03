@@ -45,7 +45,15 @@ export type Stadium = {
   sections: GuideSections<StadiumSectionKey>;
 };
 
-export type TeamSectionKey = "history" | "mascot" | "cheering" | "songs";
+export type TeamSectionKey = "history" | "mascot" | "cheering";
+
+export type TicketInfo = {
+  /** 예매처 이름 (티켓링크, NOL 티켓, 구단 앱 등) */
+  vendor: L10n;
+  url: string;
+  /** 일반 예매 오픈 시점. 확인 전이면 null */
+  open: L10n | null;
+};
 
 export type Team = {
   slug: string;
@@ -57,6 +65,9 @@ export type Team = {
   /** 작은 점 표시용 색. 로고는 쓰지 않는다 */
   color: string;
   officialUrl?: string;
+  /** 공식 유튜브 채널 (응원가 영상 안내용) */
+  youtube: string;
+  tickets: TicketInfo;
   lastVerified: string | null;
   sections: GuideSections<TeamSectionKey>;
 };

@@ -16,8 +16,8 @@ const sections: { id: string; title: L10n; body: L10n | null }[] = [
     id: "tickets",
     title: { ko: "티켓 예매", en: "Buying tickets" },
     body: {
-      ko: "티켓은 각 구단 공식 예매처, 티켓링크 글로벌, 인터파크 글로벌에서 살 수 있어요. 보통 경기 7~10일 전에 예매가 열려요.\n경기 당일 현장 판매도 있지만 인기 경기는 매진되는 경우가 많아서 미리 예매하는 게 안전해요.",
-      en: "Tickets are sold through each team's official ticketing site, Ticketlink Global and Interpark Global. Sales usually open 7 to 10 days before the game.\nSome tickets are sold at the ballpark on game day, but popular games often sell out, so book ahead.",
+      ko: "예매처는 구단마다 달라요. LG·한화·삼성·KT·KIA는 티켓링크, 두산·키움은 NOL 티켓, SSG는 SSG닷컴, NC·롯데는 구단 앱과 홈페이지에서 팔아요. 구단별 오픈 시간은 각 팀 페이지에 있어요.\n대부분 경기 7일 전에 일반 예매가 열리고, 남은 표는 경기 당일 현장에서 팔아요.",
+      en: "Each team uses its own ticket seller. LG, Hanwha, Samsung, KT and KIA sell on Ticketlink, Doosan and Kiwoom on NOL Ticket, SSG on SSG.com, and NC and Lotte through their own apps and websites. Each team page lists its opening time.\nMost teams open general sales 7 days before the game, and leftover tickets are sold at the ballpark on game day.",
     },
   },
   {

@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import GuideSection from "@/components/GuideSection";
 import VerifiedNote from "@/components/VerifiedNote";
 import TeamDot from "@/components/TeamDot";
+import TicketBox from "@/components/TicketBox";
 import SeatViewer from "@/components/stadium3d/SeatViewer";
 
 export const dynamicParams = false;
@@ -92,6 +93,8 @@ export default async function StadiumPage({ params }: PageProps<"/[lang]/stadium
         </div>
         <p className="mt-3 text-sm text-white/70">{t.stadium.mapsNote}</p>
       </section>
+
+      {home.length > 0 && <TicketBox teams={home} lang={lang} showTeam />}
 
       <nav className="flex flex-wrap gap-x-4 gap-y-1 py-4 text-sm text-muted">
         {sectionOrder.map((key) => (
