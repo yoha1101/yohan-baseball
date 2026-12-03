@@ -200,7 +200,7 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
   const mountRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<{ fly: (zone: Zone | null) => void } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [webgl, setWebgl] = useState(true);
+  const fallbackRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -210,7 +210,8 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true });
     } catch {
-      setWebgl(false);
+      // WebGL을 못 쓰는 브라우저면 안내 문구만 보여준다
+      if (fallbackRef.current) fallbackRef.current.hidden = false;
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -384,11 +385,10 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
       </div>
 
       <div className="relative mt-4">
-        {webgl ? (
-          <div ref={mountRef} className="w-full" />
-        ) : (
-          <p className="px-5 py-10 text-white/70">{labels.noWebgl}</p>
-        )}
+        <div ref={mountRef} className="w-full" />
+        <p ref={fallbackRef} hidden className="px-5 py-10 text-white/70">
+          {labels.noWebgl}
+        </p>
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3">
           <p className="rounded bg-black/40 px-2 py-1 text-xs text-white/85">{zone ? labels.seatHint : labels.hint}</p>
           {zone && (
