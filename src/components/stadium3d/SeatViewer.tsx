@@ -27,6 +27,8 @@ const COLORS = {
   wall: 0x1a2f5a,
   pole: 0xf5c518,
   tiers: { 1: 0x6f7f8c, 2: 0x637381, 3: 0x586876, 4: 0x4e5d6a } as Record<number, number>,
+  premium: 0x9c5a5a,
+  grass: 0x4f9a55,
   hover: 0xc9d3db,
   selected: 0x9aa9b4,
 };
@@ -36,8 +38,8 @@ const FIELD_FOCUS = new THREE.Vector3(0, 1, -22); // 마운드와 홈 사이
 /** 관중석 한 구역: 안쪽 가장자리에서 바깥쪽으로 올라가는 경사면 + 앞면 벽 */
 function buildZoneGeometry(m: StadiumModel, zone: Zone) {
   const { bowlCenter: BOWL_CENTER, bowlRadius } = geometry(m);
-  const top = m.levels;
-  const tier = TIERS[zone.level];
+  const tier = zone.ring ?? TIERS[zone.level];
+  const back = zone.back ?? (!m.zones && zone.level === m.levels);
   const steps = Math.max(8, Math.round(Math.abs(zone.phi[1] - zone.phi[0]) / 3));
   const pos: number[] = [];
   const idx: number[] = [];
@@ -52,13 +54,13 @@ function buildZoneGeometry(m: StadiumModel, zone: Zone) {
     p(tier.dr0, front); // 0: 앞면 아래
     p(tier.dr0, tier.y0); // 1: 앞쪽 가장자리
     p(tier.dr1, tier.y1); // 2: 뒤쪽 가장자리
-    p(tier.dr1, tier.y1 + (zone.level === top ? 5 : 0)); // 3: 맨 위층 뒤 벽
+    p(tier.dr1, tier.y1 + (back ? 5 : 0)); // 3: 맨 위층 뒤 벽
     if (i < steps) {
       const a = i * 4;
       const b = (i + 1) * 4;
       idx.push(a + 1, b + 1, a + 2, b + 1, b + 2, a + 2); // 좌석 경사면
       idx.push(a, b, a + 1, b, b + 1, a + 1); // 앞면 벽
-      if (zone.level === top) idx.push(a + 2, b + 2, a + 3, b + 2, b + 3, a + 3); // 뒤 벽
+      if (back) idx.push(a + 2, b + 2, a + 3, b + 2, b + 3, a + 3); // 뒤 벽
     }
   }
   const g = new THREE.BufferGeometry();
@@ -200,6 +202,9 @@ function buildScene(scene: THREE.Scene, m: StadiumModel) {
   scene.add(dome);
 }
 
+const baseColor = (zone: Zone) =>
+  zone.kind === "premium" ? COLORS.premium : zone.kind === "grass" ? COLORS.grass : COLORS.tiers[zone.level];
+
 /** 버튼에는 층 이름을 빼고 보여준다 ("1층 포수 뒤" → "포수 뒤") */
 const shortName = (name: string) => {
   const s = name.replace(/^\d층 |^Level \d, /, "");
@@ -211,7 +216,7 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 export default function SeatViewer({ slug, lang, labels }: { slug: string; lang: Locale; labels: Labels }) {
   const model = getModel(slug);
   const ZONES = buildZones(model);
-  const levels = ([1, 2, 3, 4] as Level[]).filter((l) => l <= model.levels);
+  const levels = ([1, 2, 3, 4] as Level[]).filter((l) => ZONES.some((z) => z.level === l));
   const mountRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<{ fly: (id: string | null) => void } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -256,7 +261,7 @@ export default function SeatViewer({ slug, lang, labels }: { slug: string; lang:
     // 구역 메시
     const meshes = new Map<string, THREE.Mesh>();
     zones.forEach((zone) => {
-      const mat = new THREE.MeshLambertMaterial({ color: COLORS.tiers[zone.level], side: THREE.DoubleSide });
+      const mat = new THREE.MeshLambertMaterial({ color: baseColor(zone), side: THREE.DoubleSide });
       const mesh = new THREE.Mesh(buildZoneGeometry(m, zone), mat);
       mesh.userData.zoneId = zone.id;
       meshes.set(zone.id, mesh);
@@ -268,7 +273,7 @@ export default function SeatViewer({ slug, lang, labels }: { slug: string; lang:
     const paint = () => {
       meshes.forEach((mesh, id) => {
         const zone = zones.find((z) => z.id === id)!;
-        const color = id === selectedId ? COLORS.selected : id === hoverId ? COLORS.hover : COLORS.tiers[zone.level];
+        const color = id === selectedId ? COLORS.selected : id === hoverId ? COLORS.hover : baseColor(zone);
         (mesh.material as THREE.MeshLambertMaterial).color.setHex(color);
       });
     };
@@ -432,7 +437,7 @@ export default function SeatViewer({ slug, lang, labels }: { slug: string; lang:
       <div className="space-y-3 px-5 py-4">
         {levels.map((level) => (
           <div key={level} className="flex flex-wrap items-center gap-2">
-            <span className="w-12 shrink-0 text-xs text-white/55">{labels.levels[level]}</span>
+            <span className="w-12 shrink-0 text-xs text-white/55">{model.levelNames?.[level]?.[lang] ?? labels.levels[level]}</span>
             {ZONES.filter((z) => z.level === level).map((z) => (
               <button
                 key={z.id}
