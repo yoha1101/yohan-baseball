@@ -155,7 +155,7 @@ export const teams: Team[] = [
     color: "#074CA1",
     officialUrl: "https://www.samsunglions.com",
     youtube: ytSearch("LionsTV 삼성라이온즈"),
-    tickets: { vendor: ticketlink, url: TICKETLINK, open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
+    tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/57", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
         ko: "1982년 KBO 원년부터 한 번도 이름을 바꾸지 않은 팀이에요.\n2011~2014년 한국시리즈 4연패로 '삼성 왕조'를 이뤘고, 2026년에는 정규시즌 1위 KT를 4승 1패로 꺾고 12년 만에 통산 9번째 우승을 차지했어요.",
@@ -203,7 +203,7 @@ export const teams: Team[] = [
     color: "#EA0029",
     officialUrl: "https://www.tigers.co.kr",
     youtube: ytSearch("KIA타이거즈 공식 유튜브"),
-    tickets: { vendor: ticketlink, url: TICKETLINK, open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
+    tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/58", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
         ko: "1982년 해태 타이거즈로 창단했고, 2001년 KIA가 인수해 KIA 타이거즈가 됐어요.\n해태 시절 9번, KIA가 된 뒤 2009, 2017, 2024년 3번을 더해 한국시리즈 우승이 모두 12번으로 KBO 최다예요.",
