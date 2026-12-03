@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/teams/[slu
   return { title: team.name[lang] };
 }
 
-const sectionOrder: TeamSectionKey[] = ["history", "mascot", "cheering"];
+const sectionOrder: TeamSectionKey[] = ["history", "highlights", "mascot", "cheering"];
 
 export default async function TeamPage({ params }: PageProps<"/[lang]/teams/[slug]">) {
   const { lang, slug } = await params;

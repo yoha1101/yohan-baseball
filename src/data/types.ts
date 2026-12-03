@@ -44,7 +44,7 @@ export type Stadium = {
   sections: GuideSections<StadiumSectionKey>;
 };
 
-export type TeamSectionKey = "history" | "mascot" | "cheering";
+export type TeamSectionKey = "history" | "highlights" | "mascot" | "cheering";
 
 export type TicketInfo = {
   /** 예매처 이름 (티켓링크, NOL 티켓, 구단 앱 등) */

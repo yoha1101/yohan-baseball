@@ -53,6 +53,7 @@ const ko = {
     official: "구단 공식 홈페이지",
     sections: {
       history: "역사",
+      highlights: "자랑거리",
       mascot: "마스코트",
       cheering: "응원 문화",
     },
@@ -144,6 +145,7 @@ const en: Dictionary = {
     official: "Official team website",
     sections: {
       history: "History",
+      highlights: "Highlights",
       mascot: "Mascot",
       cheering: "Cheering culture",
     },

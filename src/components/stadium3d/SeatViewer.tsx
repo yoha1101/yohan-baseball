@@ -178,13 +178,13 @@ function buildScene(scene: THREE.Scene, m: StadiumModel) {
 
   // 외야 전광판
   const board = new THREE.Mesh(
-    new THREE.BoxGeometry(40, 12, 1.5),
+    new THREE.BoxGeometry(m.board ?? 40, 12, 1.5),
     new THREE.MeshBasicMaterial({ color: 0x0b0f0d }),
   );
   const br = bowlRadius(180) + 26;
   board.position.set(BOWL_CENTER.x, 24, BOWL_CENTER.z - br);
   scene.add(board);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(36, 9), new THREE.MeshBasicMaterial({ color: 0x1f5442 }));
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry((m.board ?? 40) - 4, 9), new THREE.MeshBasicMaterial({ color: 0x1f5442 }));
   glow.position.set(BOWL_CENTER.x, 24, BOWL_CENTER.z - br + 0.8);
   scene.add(glow);
 

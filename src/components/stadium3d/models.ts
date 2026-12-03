@@ -23,20 +23,26 @@ export type StadiumModel = {
   homeSide: "1b" | "3b";
   homeTeam: L10n;
   dome?: boolean;
+  /** 2층 이상 관중석이 홈에서 몇 도까지 이어지는지 (기본 115°) */
+  upperSpan?: number;
+  /** 관중석 외곽 모양 */
+  outline?: "round" | "octagon";
+  /** 외야 전광판 가로 길이 (m) */
+  board?: number;
 };
 
 export const BASE_PATH = 27.43;
 
 // 펜스 거리·층수는 공개 자료 기준의 대략값. 요한 검수 전
 export const MODELS: Record<string, StadiumModel> = {
-  jamsil: { left: 100, right: 100, center: 125, wall: [2.6, 2.6], levels: 3, homeSide: "1b", homeTeam: { ko: "LG·두산", en: "LG and Doosan" } },
+  jamsil: { left: 100, right: 100, center: 125, wall: [2.6, 2.6], levels: 3, homeSide: "1b", homeTeam: { ko: "LG·두산", en: "LG and Doosan" }, upperSpan: 135 },
   gocheok: { left: 99, right: 99, center: 122, wall: [4, 4], levels: 4, homeSide: "1b", homeTeam: { ko: "키움", en: "Kiwoom" }, dome: true },
-  incheon: { left: 95, right: 95, center: 120, wall: [2.4, 2.4], levels: 4, homeSide: "1b", homeTeam: { ko: "SSG", en: "SSG" } },
+  incheon: { left: 95, right: 95, center: 120, wall: [2.4, 2.4], levels: 4, homeSide: "1b", homeTeam: { ko: "SSG", en: "SSG" }, upperSpan: 100, board: 63 },
   suwon: { left: 98, right: 98, center: 120, wall: [4, 4], levels: 3, homeSide: "1b", homeTeam: { ko: "KT", en: "KT" } },
   daejeon: { left: 99, right: 95, center: 122, wall: [3.2, 8], levels: 3, homeSide: "1b", homeTeam: { ko: "한화", en: "Hanwha" } },
-  daegu: { left: 99.5, right: 99.5, center: 122.5, wall: [3.2, 3.2], levels: 3, homeSide: "3b", homeTeam: { ko: "삼성", en: "Samsung" } },
+  daegu: { left: 99.5, right: 99.5, center: 122.5, wall: [3.2, 3.2], levels: 3, homeSide: "3b", homeTeam: { ko: "삼성", en: "Samsung" }, outline: "octagon" },
   changwon: { left: 101, right: 101, center: 122, wall: [3.3, 3.3], levels: 3, homeSide: "1b", homeTeam: { ko: "NC", en: "NC" } },
-  sajik: { left: 95.8, right: 95.8, center: 118, wall: [6, 6], levels: 2, homeSide: "1b", homeTeam: { ko: "롯데", en: "Lotte" } },
+  sajik: { left: 95.8, right: 95.8, center: 118, wall: [6, 6], levels: 2, homeSide: "1b", homeTeam: { ko: "롯데", en: "Lotte" }, upperSpan: 95 },
   gwangju: { left: 99, right: 99, center: 121, wall: [3, 3], levels: 3, homeSide: "3b", homeTeam: { ko: "KIA", en: "KIA" } },
 };
 
@@ -57,7 +63,13 @@ export const geometry = (m: StadiumModel) => {
   const scale = m.center / 122;
   const bowlCenter = { x: 0, z: -45 * scale };
   /** 각도별로 관중석이 시작되는 거리: 홈 뒤쪽은 가깝고 외야는 멀다 */
-  const bowlRadius = (phiDeg: number) => (76 - 12 * Math.cos((phiDeg * Math.PI) / 180)) * scale;
+  const round = (phiDeg: number) => (76 - 12 * Math.cos((phiDeg * Math.PI) / 180)) * scale;
+  // 팔각형 구장(대구)은 45°마다 꺾이는 다각형으로 만든다
+  const octagon = (phiDeg: number) => {
+    const a = ((((phiDeg + 22.5) % 45) + 45) % 45) - 22.5;
+    return (round(phiDeg) * Math.cos((22.5 * Math.PI) / 180)) / Math.cos((a * Math.PI) / 180);
+  };
+  const bowlRadius = m.outline === "octagon" ? octagon : round;
   return { scale, bowlCenter, bowlRadius };
 };
 
@@ -92,7 +104,7 @@ export const buildZones = (m: StadiumModel): Zone[] => {
       zones.push({
         id: `l${lv}-${side}`,
         level: lv,
-        phi: side === "1b" ? [0, 115] : [-115, 0],
+        phi: side === "1b" ? [0, m.upperSpan ?? 115] : [-(m.upperSpan ?? 115), 0],
         name: { ko: `${lv}층 ${s.ko}`, en: `Level ${lv}, ${s.en}` },
       });
     });
