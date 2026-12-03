@@ -3,12 +3,9 @@ import type { L10n, Team, TeamSectionKey, TicketInfo } from "./types";
 // 초안 (2026-12-03): 공개 자료와 언론 보도 기준. 요한 검수 후 lastVerified 입력
 // 확인되지 않은 항목(마스코트 이름 등)은 비워두고 "준비 중"으로 표시한다
 
-const TICKETLINK = "https://www.ticketlink.co.kr/sports/137";
 const ticketlink: L10n = { ko: "티켓링크", en: "Ticketlink" };
 const nol: L10n = { ko: "NOL 티켓", en: "NOL Ticket" };
 
-// 채널 주소를 확인한 팀은 채널 링크, 아직인 팀은 유튜브 검색 링크
-const ytSearch = (q: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 
 const make = (
   t: Omit<Team, "sport" | "league" | "lastVerified" | "sections" | "tickets"> & {
@@ -30,7 +27,7 @@ export const teams: Team[] = [
     stadiumSlug: "jamsil",
     color: "#1A1748",
     officialUrl: "https://www.doosanbears.com",
-    youtube: ytSearch("BEARS TV 두산베어스"),
+    youtube: "https://www.youtube.com/@bearstv1982",
     tickets: { vendor: nol, url: "https://nol.yanolja.com/ticket/genre/sports/bears", open: { ko: "경기 7일 전 오전 11시 (베어스클럽 유료회원 선예매 오전 10시)", en: "11 a.m., 7 days before the game (Bears Club paid members: 10 a.m. presale)" } },
     sections: {
       history: {
@@ -74,7 +71,7 @@ export const teams: Team[] = [
     stadiumSlug: "gocheok",
     color: "#820024",
     officialUrl: "https://www.heroesbaseball.co.kr",
-    youtube: ytSearch("키움히어로즈 공식 유튜브"),
+    youtube: "https://www.youtube.com/@heroesbaseballclub",
     tickets: { vendor: nol, url: "https://nol.yanolja.com/ticket/genre/sports/heroes", open: { ko: "경기 7일 전 오후 2시 (연간회원 선예매 오전 11시, 히어로 멤버십 낮 12시)", en: "2 p.m., 7 days before the game (season members: 11 a.m., Hero membership: noon)" } },
     sections: {
       history: {
@@ -90,7 +87,7 @@ export const teams: Team[] = [
     stadiumSlug: "incheon",
     color: "#CE0E2D",
     officialUrl: "https://www.ssglanders.com",
-    youtube: ytSearch("SSG랜더스 쓱튜브"),
+    youtube: "https://www.youtube.com/@SSGLANDERS",
     tickets: { vendor: { ko: "SSG닷컴 (랜더스 앱)", en: "SSG.com (Landers app)" }, url: "https://ticket.ssg.com", open: null },
     sections: {
       history: {
@@ -114,7 +111,7 @@ export const teams: Team[] = [
     stadiumSlug: "suwon",
     color: "#222222",
     officialUrl: "https://www.ktwiz.co.kr",
-    youtube: ytSearch("kt wiz 위즈TV"),
+    youtube: "https://www.youtube.com/@ktwiztv",
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/62", open: null },
     sections: {
       history: {
@@ -138,7 +135,7 @@ export const teams: Team[] = [
     stadiumSlug: "daejeon",
     color: "#F37321",
     officialUrl: "https://www.hanwhaeagles.co.kr",
-    youtube: ytSearch("Eagles TV 한화이글스"),
+    youtube: "https://www.youtube.com/@HanwhaEagles_official",
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/63", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
@@ -154,7 +151,7 @@ export const teams: Team[] = [
     stadiumSlug: "daegu",
     color: "#074CA1",
     officialUrl: "https://www.samsunglions.com",
-    youtube: ytSearch("LionsTV 삼성라이온즈"),
+    youtube: "https://www.youtube.com/@lionstv1982",
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/57", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
@@ -170,7 +167,7 @@ export const teams: Team[] = [
     stadiumSlug: "changwon",
     color: "#315288",
     officialUrl: "https://www.ncdinos.com",
-    youtube: ytSearch("NC다이노스 공식 유튜브"),
+    youtube: "https://www.youtube.com/@ncdinos",
     tickets: { vendor: { ko: "NC 다이노스 앱·홈페이지", en: "NC Dinos app and website" }, url: "https://www.ncdinos.com", open: null },
     sections: {
       history: {
@@ -186,7 +183,7 @@ export const teams: Team[] = [
     stadiumSlug: "sajik",
     color: "#041E42",
     officialUrl: "https://www.giantsclub.com",
-    youtube: ytSearch("롯데자이언츠 Giants TV"),
+    youtube: "https://www.youtube.com/@giantstv",
     tickets: { vendor: { ko: "롯데 자이언츠 앱·홈페이지", en: "Lotte Giants app and website" }, url: "https://www.giantsclub.com", open: null },
     sections: {
       history: {
@@ -202,7 +199,7 @@ export const teams: Team[] = [
     stadiumSlug: "gwangju",
     color: "#EA0029",
     officialUrl: "https://www.tigers.co.kr",
-    youtube: ytSearch("KIA타이거즈 공식 유튜브"),
+    youtube: "https://www.youtube.com/@kiatigerstv",
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/58", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
