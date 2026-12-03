@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 정적 사이트 설정: npm run build 로 만든 out 폴더를 그대로 배포
+  "name": "yohan-baseball",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
