@@ -139,7 +139,7 @@ export const teams: Team[] = [
     color: "#F37321",
     officialUrl: "https://www.hanwhaeagles.co.kr",
     youtube: ytSearch("Eagles TV 한화이글스"),
-    tickets: { vendor: ticketlink, url: TICKETLINK, open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
+    tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/63", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
         ko: "1986년 빙그레 이글스로 창단했고, 1994년부터 한화 이글스라는 이름을 쓰고 있어요.\n1999년 한국시리즈 우승을 차지했고, 2025년에는 한국시리즈에 올라 준우승했어요. 2025 시즌부터 새 구장인 대전 한화생명볼파크를 쓰고 있어요.",
