@@ -75,8 +75,8 @@ export const teams: Team[] = [
     tickets: { vendor: nol, url: "https://nol.yanolja.com/ticket/genre/sports/heroes", open: { ko: "경기 7일 전 오후 2시 (연간회원 선예매 오전 11시, 히어로 멤버십 낮 12시)", en: "2 p.m., 7 days before the game (season members: 11 a.m., Hero membership: noon)" } },
     sections: {
       history: {
-        ko: "2008년 현대 유니콘스 선수단을 이어받아 창단한 팀이에요. 넥센 히어로즈(2010~2018)를 거쳐 2019년부터 키움 히어로즈라는 이름을 쓰고 있어요.\n2016년부터 국내 유일의 돔구장인 고척스카이돔을 홈으로 쓰고 있어요. 아직 한국시리즈 우승은 없어요.",
-        en: "Founded in 2008, taking over the Hyundai Unicorns' roster. After playing as the Nexen Heroes (2010 to 2018), it became the Kiwoom Heroes in 2019.\nSince 2016 it has played at Gocheok Sky Dome, Korea's only domed ballpark. It has yet to win the Korean Series.",
+        ko: "2008년 현대 유니콘스 선수단을 이어받아 창단한 팀이에요. 넥센 히어로즈(2010~2018)를 거쳐 2019년부터 키움 히어로즈라는 이름을 쓰고 있어요.\n2016년부터 국내 유일의 돔구장인 고척스카이돔을 홈으로 쓰고 있어요.",
+        en: "Founded in 2008, taking over the Hyundai Unicorns' roster. After playing as the Nexen Heroes (2010 to 2018), it became the Kiwoom Heroes in 2019.\nSince 2016 it has played at Gocheok Sky Dome, Korea's only domed ballpark.",
       },
     },
   }),
@@ -115,8 +115,8 @@ export const teams: Team[] = [
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/62", open: null },
     sections: {
       history: {
-        ko: "2013년 창단해 2015년부터 1군에 참가한 KBO의 10번째 구단이에요.\n2021년 첫 한국시리즈 우승을 차지했어요. 2026 시즌에는 정규시즌 1위에 올랐고, 한국시리즈에서는 삼성에 져 준우승했어요.",
-        en: "Founded in 2013, KT joined the top league in 2015 as the KBO's 10th club.\nIt won its first Korean Series in 2021. In 2026 it finished first in the regular season and lost the Korean Series to Samsung.",
+        ko: "2013년 창단해 2015년부터 1군에 참가한 KBO의 10번째 구단이에요.\n2021년 첫 한국시리즈 우승을 차지했어요. 2026 시즌에는 정규시즌 1위에 올랐어요.",
+        en: "Founded in 2013, KT joined the top league in 2015 as the KBO's 10th club.\nIt won its first Korean Series in 2021, and finished first in the 2026 regular season.",
       },
       mascot: {
         ko: "마스코트는 '빅'과 '또리'예요.",
@@ -139,8 +139,8 @@ export const teams: Team[] = [
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/63", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
-        ko: "1986년 빙그레 이글스로 창단했고, 1994년부터 한화 이글스라는 이름을 쓰고 있어요.\n1999년 한국시리즈 우승을 차지했고, 2025년에는 한국시리즈에 올라 준우승했어요. 2025 시즌부터 새 구장인 대전 한화생명볼파크를 쓰고 있어요.",
-        en: "Founded in 1986 as the Binggrae Eagles, the club has been the Hanwha Eagles since 1994.\nIt won the Korean Series in 1999 and reached it again in 2025, finishing runner-up. It moved into the new Daejeon Hanwha Life Ballpark in 2025.",
+        ko: "1986년 빙그레 이글스로 창단했고, 1994년부터 한화 이글스라는 이름을 쓰고 있어요.\n1999년 한국시리즈 우승을 차지했어요. 2025 시즌부터 새 구장인 대전 한화생명볼파크를 쓰고 있어요.",
+        en: "Founded in 1986 as the Binggrae Eagles, the club has been the Hanwha Eagles since 1994.\nIt won the Korean Series in 1999. It moved into the new Daejeon Hanwha Life Ballpark in 2025.",
       },
     },
   }),
@@ -155,8 +155,8 @@ export const teams: Team[] = [
     tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/57", open: { ko: "경기 7일 전 오전 11시", en: "11 a.m., 7 days before the game" } },
     sections: {
       history: {
-        ko: "1982년 KBO 원년부터 한 번도 이름을 바꾸지 않은 팀이에요.\n2011~2014년 한국시리즈 4연패로 '삼성 왕조'를 이뤘고, 2026년에는 정규시즌 1위 KT를 4승 1패로 꺾고 12년 만에 통산 9번째 우승을 차지했어요.",
-        en: "A KBO founding club in 1982 that has never changed its name.\nIt built a dynasty with four straight Korean Series titles from 2011 to 2014, and in 2026 beat regular-season winner KT 4 games to 1 for its ninth title and first in 12 years.",
+        ko: "1982년 KBO 원년부터 한 번도 이름을 바꾸지 않은 팀이에요.\n2011~2014년 한국시리즈 4연패로 '삼성 왕조'를 이뤘고, 2026년에는 12년 만에 통산 9번째 우승을 차지했어요.",
+        en: "A KBO founding club in 1982 that has never changed its name.\nIt built a dynasty with four straight Korean Series titles from 2011 to 2014, and in 2026 won its ninth title, its first in 12 years.",
       },
     },
   }),

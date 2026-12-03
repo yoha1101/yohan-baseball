@@ -11,6 +11,7 @@ import VerifiedNote from "@/components/VerifiedNote";
 import TeamDot from "@/components/TeamDot";
 import TicketBox from "@/components/TicketBox";
 import SeatViewer from "@/components/stadium3d/SeatViewer";
+import { getModel } from "@/components/stadium3d/models";
 
 export const dynamicParams = false;
 
@@ -74,7 +75,32 @@ export default async function StadiumPage({ params }: PageProps<"/[lang]/stadium
         </aside>
       )}
 
-      {stadium.seatView && <SeatViewer lang={lang} labels={t.seatView} />}
+      {getModel(stadium.slug) && <SeatViewer slug={stadium.slug} lang={lang} labels={t.seatView} />}
+
+      <section aria-labelledby="aerial" className="mb-4 overflow-hidden rounded-lg border border-line bg-white">
+        <div className="flex flex-wrap items-end justify-between gap-3 p-5 pb-4">
+          <div>
+            <h2 id="aerial" className="text-lg font-bold">{t.aerial.title}</h2>
+            <p className="mt-1 text-sm text-muted">{t.aerial.lead}</p>
+          </div>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stadium.mapQuery)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-ink"
+          >
+            {t.aerial.photos}
+          </a>
+        </div>
+        <iframe
+          title={`${stadium.name[lang]} ${t.aerial.title}`}
+          src={`https://maps.google.com/maps?q=${stadium.coords[1]},${stadium.coords[0]}&t=k&z=17&hl=${lang}&output=embed`}
+          className="block h-80 w-full border-0 sm:h-96"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </section>
 
       <section aria-labelledby="directions" className="mb-4 rounded-lg bg-board p-5 text-white">
         <h2 id="directions" className="text-lg font-bold">{t.stadium.directions}</h2>

@@ -6,7 +6,7 @@ export const stadiums: Stadium[] = [
     slug: "jamsil",
     sport: "baseball",
     cityId: "seoul",
-    name: { ko: "잠실 야구장", en: "Jamsil Ballpark" },
+    name: { ko: "잠실야구장", en: "Jamsil Baseball Stadium" },
     mapQuery: "잠실종합운동장",
     coords: [127.0719, 37.5122],
     notice: {
@@ -53,7 +53,6 @@ export const stadiums: Stadium[] = [
     name: { ko: "고척스카이돔", en: "Gocheok Sky Dome" },
     mapQuery: "고척스카이돔",
     coords: [126.867, 37.4982],
-    seatView: true,
     lastVerified: null,
     // 초안 (2026-12-03): 서울시설공단·서울시 공개 자료 기준. 요한 검수 후 lastVerified 입력
     sections: {

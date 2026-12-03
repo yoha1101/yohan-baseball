@@ -38,8 +38,6 @@ export type Stadium = {
   mapQuery: string;
   /** 메인 지도에 찍을 위치 [경도, 위도] */
   coords: [number, number];
-  /** 3D 좌석 시야 미리보기가 있는 구장 */
-  seatView?: boolean;
   notice?: L10n;
   /** 마지막으로 정보를 검수한 날짜 (YYYY-MM-DD). 검수 전이면 null */
   lastVerified: string | null;

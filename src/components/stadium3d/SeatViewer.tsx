@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Locale } from "@/data/types";
-import { BOWL_CENTER, FIELD, TIERS, ZONES, bowlRadius, seatPoint, type Zone } from "./gocheokModel";
+import { BASE_PATH, TIERS, buildZones, geometry, getModel, seatPoint, type Level, type StadiumModel, type Zone } from "./models";
 
 type Labels = {
   title: string;
@@ -13,7 +13,7 @@ type Labels = {
   hint: string;
   seatHint: string;
   disclaimer: string;
-  levels: Record<1 | 2 | 3 | 4, string>;
+  levels: Record<Level, string>;
   noWebgl: string;
 };
 
@@ -31,12 +31,12 @@ const COLORS = {
   selected: 0x9aa9b4,
 };
 
-const OVERVIEW_POS = new THREE.Vector3(150, 135, 95);
-const OVERVIEW_TARGET = new THREE.Vector3(BOWL_CENTER.x, 0, BOWL_CENTER.z);
 const FIELD_FOCUS = new THREE.Vector3(0, 1, -22); // 마운드와 홈 사이
 
 /** 관중석 한 구역: 안쪽 가장자리에서 바깥쪽으로 올라가는 경사면 + 앞면 벽 */
-function buildZoneGeometry(zone: Zone) {
+function buildZoneGeometry(m: StadiumModel, zone: Zone) {
+  const { bowlCenter: BOWL_CENTER, bowlRadius } = geometry(m);
+  const top = m.levels;
   const tier = TIERS[zone.level];
   const steps = Math.max(8, Math.round(Math.abs(zone.phi[1] - zone.phi[0]) / 3));
   const pos: number[] = [];
@@ -52,13 +52,13 @@ function buildZoneGeometry(zone: Zone) {
     p(tier.dr0, front); // 0: 앞면 아래
     p(tier.dr0, tier.y0); // 1: 앞쪽 가장자리
     p(tier.dr1, tier.y1); // 2: 뒤쪽 가장자리
-    p(tier.dr1, tier.y1 + (zone.level === 4 ? 5 : 0)); // 3: 맨 위층 뒤 벽
+    p(tier.dr1, tier.y1 + (zone.level === top ? 5 : 0)); // 3: 맨 위층 뒤 벽
     if (i < steps) {
       const a = i * 4;
       const b = (i + 1) * 4;
       idx.push(a + 1, b + 1, a + 2, b + 1, b + 2, a + 2); // 좌석 경사면
       idx.push(a, b, a + 1, b, b + 1, a + 1); // 앞면 벽
-      if (zone.level === 4) idx.push(a + 2, b + 2, a + 3, b + 2, b + 3, a + 3); // 뒤 벽
+      if (zone.level === top) idx.push(a + 2, b + 2, a + 3, b + 2, b + 3, a + 3); // 뒤 벽
     }
   }
   const g = new THREE.BufferGeometry();
@@ -68,13 +68,24 @@ function buildZoneGeometry(zone: Zone) {
   return g;
 }
 
+/** 좌우 폴 위치와, 중앙 펜스를 지나는 외야 곡선의 조절점 */
+function fence(m: StadiumModel) {
+  const r = m.right / Math.SQRT2;
+  const l = m.left / Math.SQRT2;
+  const rp = new THREE.Vector2(r, r);
+  const lp = new THREE.Vector2(-l, l);
+  // 2차 베지어의 가운데(t=0.5)가 중앙 펜스 (0, center)를 지나도록
+  const ctrl = new THREE.Vector2(-0.5 * (rp.x + lp.x), 2 * m.center - 0.5 * (rp.y + lp.y));
+  return { rp, lp, ctrl };
+}
+
 /** 페어 지역 모양 (홈 → 우측 폴 → 중앙 → 좌측 폴) */
-function fairShape() {
-  const pole = FIELD.foulLine / Math.SQRT2;
+function fairShape(m: StadiumModel) {
+  const { rp, lp, ctrl } = fence(m);
   const s = new THREE.Shape();
   s.moveTo(0, 0);
-  s.lineTo(pole, pole);
-  s.quadraticCurveTo(0, 2 * FIELD.center - pole, -pole, pole);
+  s.lineTo(rp.x, rp.y);
+  s.quadraticCurveTo(ctrl.x, ctrl.y, lp.x, lp.y);
   s.lineTo(0, 0);
   return s;
 }
@@ -86,7 +97,8 @@ function flat(geometry: THREE.BufferGeometry, color: number, y: number) {
   return m;
 }
 
-function buildScene(scene: THREE.Scene) {
+function buildScene(scene: THREE.Scene, m: StadiumModel) {
+  const { bowlCenter: BOWL_CENTER, bowlRadius } = geometry(m);
   scene.background = new THREE.Color(COLORS.bg);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x334433, 1.6));
   const sun = new THREE.DirectionalLight(0xffffff, 1.2);
@@ -108,10 +120,10 @@ function buildScene(scene: THREE.Scene) {
     else foulShape.lineTo(x, y);
   }
   scene.add(flat(new THREE.ShapeGeometry(foulShape), COLORS.foul, 0));
-  scene.add(flat(new THREE.ShapeGeometry(fairShape(), 48), COLORS.fair, 0.02));
+  scene.add(flat(new THREE.ShapeGeometry(fairShape(m), 48), COLORS.fair, 0.02));
 
   // 마운드·베이스·홈 주변 흙
-  const b = FIELD.basePath / Math.SQRT2;
+  const b = BASE_PATH / Math.SQRT2;
   const dirt: [number, number, number][] = [
     [0, 0, 4.2],
     [b, b, 2],
@@ -120,33 +132,32 @@ function buildScene(scene: THREE.Scene) {
     [0, 18.44, 2.7],
   ];
   dirt.forEach(([x, y, r]) => {
-    const m = flat(new THREE.CircleGeometry(r, 32), COLORS.dirt, 0.04);
-    m.position.set(x, 0.04, -y);
-    scene.add(m);
+    const d = flat(new THREE.CircleGeometry(r, 32), COLORS.dirt, 0.04);
+    d.position.set(x, 0.04, -y);
+    scene.add(d);
   });
 
   // 파울 라인과 베이스 라인
-  const pole = FIELD.foulLine / Math.SQRT2;
+  const { rp, lp, ctrl } = fence(m);
   const lineMat = new THREE.LineBasicMaterial({ color: COLORS.line });
   const addLine = (pts: [number, number][]) => {
     const g = new THREE.BufferGeometry().setFromPoints(pts.map(([x, y]) => new THREE.Vector3(x, 0.07, -y)));
     scene.add(new THREE.Line(g, lineMat));
   };
-  addLine([[pole, pole], [0, 0], [-pole, pole]]);
+  addLine([[rp.x, rp.y], [0, 0], [lp.x, lp.y]]);
   addLine([[b, b], [0, 2 * b], [-b, b]]);
 
   // 외야 펜스
   const wallPts: THREE.Vector3[] = [];
-  const curve = new THREE.QuadraticBezierCurve(
-    new THREE.Vector2(pole, pole),
-    new THREE.Vector2(0, 2 * FIELD.center - pole),
-    new THREE.Vector2(-pole, pole),
-  );
+  const curve = new THREE.QuadraticBezierCurve(rp, ctrl, lp);
   curve.getPoints(40).forEach((p) => wallPts.push(new THREE.Vector3(p.x, 0, -p.y)));
   const wallPos: number[] = [];
   const wallIdx: number[] = [];
   wallPts.forEach((p, i) => {
-    wallPos.push(p.x, 0, p.z, p.x, 4, p.z);
+    // 우측에서 좌측으로 갈수록 펜스 높이를 이어서 바꾼다 (대전 몬스터월 같은 비대칭 구장)
+    const k = i / (wallPts.length - 1);
+    const h = k < 0.35 ? m.wall[1] : k > 0.65 ? m.wall[0] : m.wall[1] + ((k - 0.35) / 0.3) * (m.wall[0] - m.wall[1]);
+    wallPos.push(p.x, 0, p.z, p.x, h, p.z);
     if (i < wallPts.length - 1) {
       const a = i * 2;
       wallIdx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1);
@@ -159,10 +170,10 @@ function buildScene(scene: THREE.Scene) {
   scene.add(new THREE.Mesh(wallGeo, new THREE.MeshLambertMaterial({ color: COLORS.wall, side: THREE.DoubleSide })));
 
   // 파울 폴
-  [pole, -pole].forEach((x) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 22, 8), new THREE.MeshLambertMaterial({ color: COLORS.pole }));
-    m.position.set(x, 11, -pole);
-    scene.add(m);
+  [rp, lp].forEach((p) => {
+    const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 22, 8), new THREE.MeshLambertMaterial({ color: COLORS.pole }));
+    pm.position.set(p.x, 11, -p.y);
+    scene.add(pm);
   });
 
   // 외야 전광판
@@ -177,6 +188,7 @@ function buildScene(scene: THREE.Scene) {
   glow.position.set(BOWL_CENTER.x, 24, BOWL_CENTER.z - br + 0.8);
   scene.add(glow);
 
+  if (!m.dome) return;
   // 돔 지붕 (높이 약 67m, 뼈대만 흐리게)
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(150, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2),
@@ -196,9 +208,12 @@ const shortName = (name: string) => {
 
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Labels }) {
+export default function SeatViewer({ slug, lang, labels }: { slug: string; lang: Locale; labels: Labels }) {
+  const model = getModel(slug);
+  const ZONES = buildZones(model);
+  const levels = ([1, 2, 3, 4] as Level[]).filter((l) => l <= model.levels);
   const mountRef = useRef<HTMLDivElement>(null);
-  const apiRef = useRef<{ fly: (zone: Zone | null) => void } | null>(null);
+  const apiRef = useRef<{ fly: (id: string | null) => void } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const fallbackRef = useRef<HTMLParagraphElement>(null);
 
@@ -219,8 +234,14 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
     renderer.domElement.style.display = "block";
     renderer.domElement.style.touchAction = "none";
 
+    const m = getModel(slug);
+    const zones = buildZones(m);
+    const { scale, bowlCenter } = geometry(m);
+    const OVERVIEW_POS = new THREE.Vector3(150 * scale, 135 * scale, 95 * scale);
+    const OVERVIEW_TARGET = new THREE.Vector3(bowlCenter.x, 0, bowlCenter.z);
+
     const scene = new THREE.Scene();
-    buildScene(scene);
+    buildScene(scene, m);
 
     const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 1200);
     camera.position.copy(OVERVIEW_POS);
@@ -234,9 +255,9 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
 
     // 구역 메시
     const meshes = new Map<string, THREE.Mesh>();
-    ZONES.forEach((zone) => {
+    zones.forEach((zone) => {
       const mat = new THREE.MeshLambertMaterial({ color: COLORS.tiers[zone.level], side: THREE.DoubleSide });
-      const mesh = new THREE.Mesh(buildZoneGeometry(zone), mat);
+      const mesh = new THREE.Mesh(buildZoneGeometry(m, zone), mat);
       mesh.userData.zoneId = zone.id;
       meshes.set(zone.id, mesh);
       scene.add(mesh);
@@ -246,7 +267,7 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
     let hoverId: string | null = null;
     const paint = () => {
       meshes.forEach((mesh, id) => {
-        const zone = ZONES.find((z) => z.id === id)!;
+        const zone = zones.find((z) => z.id === id)!;
         const color = id === selectedId ? COLORS.selected : id === hoverId ? COLORS.hover : COLORS.tiers[zone.level];
         (mesh.material as THREE.MeshLambertMaterial).color.setHex(color);
       });
@@ -273,7 +294,7 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
       let to: THREE.Vector3;
       let tTo: THREE.Vector3;
       if (zone) {
-        const s = seatPoint(zone);
+        const s = seatPoint(m, zone);
         to = new THREE.Vector3(s.x, s.y, s.z);
         // 좌석에서 그라운드를 바라보는 방향으로 아주 가까운 점을 중심으로 돌면 "고개 돌리기"처럼 느껴진다
         const dir = FIELD_FOCUS.clone().sub(to).normalize();
@@ -300,7 +321,7 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
       }
       flight = { from: camera.position.clone(), to, tFrom: controls.target.clone(), tTo, start: performance.now(), seat: !!zone };
     };
-    apiRef.current = { fly };
+    apiRef.current = { fly: (id: string | null) => fly(zones.find((z) => z.id === id) ?? null) };
 
     // 클릭(드래그가 아닐 때)으로 구역 선택
     const raycaster = new THREE.Raycaster();
@@ -368,14 +389,13 @@ export default function SeatViewer({ lang, labels }: { lang: Locale; labels: Lab
       mount.removeChild(renderer.domElement);
       apiRef.current = null;
     };
-  }, []);
+  }, [slug]);
 
   useEffect(() => {
-    apiRef.current?.fly(ZONES.find((z) => z.id === selected) ?? null);
+    apiRef.current?.fly(selected);
   }, [selected]);
 
   const zone = ZONES.find((z) => z.id === selected);
-  const levels: (1 | 2 | 3 | 4)[] = [1, 2, 3, 4];
 
   return (
     <section aria-labelledby="seat-view" className="mb-6 overflow-hidden rounded-lg bg-board text-white">

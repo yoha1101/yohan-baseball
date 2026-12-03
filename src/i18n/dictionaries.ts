@@ -59,6 +59,11 @@ const ko = {
     youtube: "공식 유튜브",
     cheeringNote: "응원가 영상은 구단 공식 유튜브에서 볼 수 있어요. 가사는 저작권 때문에 싣지 않아요.",
   },
+  aerial: {
+    title: "위성 지도",
+    lead: "구장과 주변 모습을 위성 사진으로 볼 수 있어요.",
+    photos: "구글 지도에서 사진 보기",
+  },
   tickets: {
     title: "티켓 예매",
     vendor: "예매처",
@@ -144,6 +149,11 @@ const en: Dictionary = {
     },
     youtube: "Official YouTube",
     cheeringNote: "Cheer song videos are on the team's official YouTube channel. We don't reprint lyrics for copyright reasons.",
+  },
+  aerial: {
+    title: "Satellite map",
+    lead: "See the ballpark and its surroundings from above.",
+    photos: "See photos on Google Maps",
   },
   tickets: {
     title: "Tickets",
