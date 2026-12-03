@@ -94,6 +94,10 @@ export const stadiums: Stadium[] = [
     name: { ko: "인천 SSG랜더스필드", en: "Incheon SSG Landers Field" },
     mapQuery: "인천SSG랜더스필드",
     coords: [126.6932, 37.437],
+    notice: {
+      ko: "SSG는 2027 시즌까지 이 구장을 쓰고, 2028 시즌부터 인천 서구 청라국제도시의 청라 돔구장(스타필드 청라)으로 홈구장을 옮길 예정이에요. 개장 일정이 바뀌면 업데이트합니다.",
+      en: "SSG plays here through the 2027 season and plans to move to the new Cheongna Dome (Starfield Cheongna) in Cheongna, Seo-gu, Incheon, from 2028. We'll update this if the opening date changes.",
+    },
     lastVerified: null,
     // 초안 (2026-12-03): 공개 자료 정리, 요한 검수 전
     sections: {
