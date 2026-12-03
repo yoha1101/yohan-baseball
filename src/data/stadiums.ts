@@ -87,7 +87,30 @@ export const stadiums: Stadium[] = [
     mapQuery: "인천SSG랜더스필드",
     coords: [126.6932, 37.437],
     lastVerified: null,
-    sections: {},
+    // 초안 (2026-12-03): 공개 자료 정리, 요한 검수 전
+    sections: {
+      access: {
+        ko: "인천 1호선 문학경기장역 2번 출구로 나오면 걸어서 3~5분이에요.\n서울에서 온다면 1호선 부평역에서 인천 1호선으로 갈아타면 돼요.",
+        en: "Take Incheon Subway Line 1 to Munhak Sports Complex Station, Exit 2. It's a 3 to 5-minute walk.\nFrom Seoul, take Line 1 to Bupyeong Station and transfer to Incheon Line 1.",
+      },
+      parking: {
+        ko: "문학경기장 지상·지하 주차장은 약 4,000대를 댈 수 있어서 수도권 구장 중 주차가 가장 편한 편이에요.\n프로야구 날에는 선불제로 승용차 하루 2,000원이고, 경기 시작 3시간 전부터 끝나고 1시간 후까지 선불로 받아요. 경기가 끝나면 출차가 몰리니 여유 있게 나오세요.",
+        en: "The Munhak Sports Complex lots hold about 4,000 cars, so parking here is easier than at most Seoul-area ballparks.\nOn game days it's a flat prepaid 2,000 won per car, charged from 3 hours before the game until 1 hour after. Expect a queue leaving after the game.",
+      },
+      seats: {
+        ko: "관람석은 약 2만 3천 석이에요. 홈팀 SSG 응원석은 1루 쪽, 원정팀은 3루 쪽이에요.\n내야와 외야 통로가 이어져 있어서 구장 안을 한 바퀴 돌며 구경하기 좋아요. 4층 SKY뷰석은 가장 저렴한 좌석이에요.",
+        en: "The ballpark seats about 23,000. SSG fans sit on the first-base side, visiting fans on the third-base side.\nThe infield and outfield concourses connect, so you can walk all the way around. The 4th-level SKY View seats are the cheapest.",
+      },
+      rules: { ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n구장별 세부 규정은 구단 공지를 확인하세요.", en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nCheck the team's notices for ballpark-specific rules." },
+      food: {
+        ko: "크림새우를 파는 매장이 여러 곳 있을 만큼 크림새우가 명물이에요. 회·초밥 매장, 4층 3루 쪽 피자 매장 등 먹거리 선택지가 넓어요.",
+        en: "Cream shrimp is the local favorite, sold at several stands. There's also a sushi stand and a pizza stand on the 4th level, third-base side.",
+      },
+      tips: {
+        ko: "외야에 국내에서 가장 큰 전광판인 빅보드가 있어요.\n2026 시즌부터 티켓은 SSG닷컴과 SSG 랜더스 앱에서 예매해요 (티켓링크에서는 판매하지 않아요).",
+        en: "The outfield has the Big Board, the largest scoreboard in Korea.\nFrom the 2026 season, tickets are sold on SSG.com and the SSG Landers app, not Ticketlink.",
+      },
+    },
   },
   {
     slug: "suwon",
@@ -97,7 +120,26 @@ export const stadiums: Stadium[] = [
     mapQuery: "수원KT위즈파크",
     coords: [127.0097, 37.2997],
     lastVerified: null,
-    sections: {},
+    // 초안 (2026-12-03): 공개 자료 정리, 요한 검수 전. 주차는 확인 후 추가
+    sections: {
+      access: {
+        ko: "구장 바로 앞 지하철역은 없어요. 1호선 수원역이나 성균관대역에서 시내버스로 15~20분 걸려요. 가장 가까운 화서역에서는 19번 버스가 다니지만 배차가 길어요.\n서울에서는 사당역 7770번, 강남역 3000번 직행버스가 구장 앞에 서요.",
+        en: "There's no subway station right at the ballpark. From Suwon Station or Sungkyunkwan University Station (Line 1), take a city bus for 15 to 20 minutes. Bus 19 runs from the nearest station, Hwaseo, but not often.\nFrom Seoul, express buses 7770 (from Sadang) and 3000 (from Gangnam) stop outside the ballpark.",
+      },
+      seats: {
+        ko: "관람석은 약 1만 8,700석이에요. 익사이팅석, 커플석, 패밀리석, 외야 잔디 자유석, 5층 캠핑존처럼 독특한 좌석이 많아요.",
+        en: "The ballpark seats about 18,700. Look out for unusual options like the Exciting seats, couple and family seats, the outfield grass area and the 5th-level camping zone.",
+      },
+      rules: { ko: "1인당 가방 1개와 쇼핑백 1개까지 가지고 들어갈 수 있고, 입장할 때 간단한 소지품 검사를 해요.\n음료는 1리터 이하 페트병만 가능하고, 캔과 유리병은 안 돼요.\n구장별 세부 규정은 구단 공지를 확인하세요.", en: "Each person can bring one bag and one shopping bag. There is a quick bag check at the entrance.\nDrinks must be in plastic bottles of 1 liter or less. Cans and glass bottles are not allowed.\nCheck the team's notices for ballpark-specific rules." },
+      food: {
+        ko: "수원 명물 통닭과 만두를 구장 안에서 맛볼 수 있고, 2026 시즌에는 마라꼬치 매장도 새로 들어왔어요.",
+        en: "You can try Suwon's famous fried chicken and dumplings inside the ballpark, and a mala skewer stand opened in 2026.",
+      },
+      tips: {
+        ko: "여름에는 응원석에 물을 뿌리는 워터 페스티벌이 열려요. 물에 젖기 싫다면 우비를 챙기거나 위쪽 좌석을 고르세요.\n장내 방송을 AI로 번역해주는 서비스가 있어서 외국인 관람객도 따라가기 쉬워요.",
+        en: "In summer, the Water Festival soaks the cheering sections. Bring a raincoat or sit higher up if you'd rather stay dry.\nStadium announcements are translated by AI, which helps international visitors follow along.",
+      },
+    },
   },
   {
     slug: "daejeon",

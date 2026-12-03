@@ -49,13 +49,14 @@ const ko = {
   team: {
     city: "연고지",
     homeStadium: "홈구장",
+    official: "구단 공식 홈페이지",
     sections: {
       history: "역사",
       mascot: "마스코트",
       cheering: "응원 문화",
       songs: "응원가",
     },
-    songsNote: "응원가는 구단 공식 영상으로 연결해요.",
+    songsNote: "가사는 저작권 때문에 싣지 않고, 공식 영상으로 안내해요.",
   },
   city: { stadiums: "이 도시의 야구장" },
   teams: { title: "10개 구단", lead: "팀을 고르면 역사, 마스코트, 응원 문화를 볼 수 있어요." },
@@ -125,13 +126,14 @@ const en: Dictionary = {
   team: {
     city: "Home city",
     homeStadium: "Home ballpark",
+    official: "Official team website",
     sections: {
       history: "History",
       mascot: "Mascot",
       cheering: "Cheering culture",
       songs: "Cheer songs",
     },
-    songsNote: "We link cheer songs to each team's official videos.",
+    songsNote: "We don't reprint lyrics for copyright reasons. Use the official videos.",
   },
   city: { stadiums: "Ballparks in this city" },
   teams: { title: "10 KBO teams", lead: "Pick a team to see its history, mascot and cheering culture." },

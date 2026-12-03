@@ -49,6 +49,16 @@ export default async function TeamPage({ params }: PageProps<"/[lang]/teams/[slu
             )}
           </dd>
         </dl>
+        {team.officialUrl && (
+          <a
+            href={team.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-ink"
+          >
+            {t.team.official}
+          </a>
+        )}
         <div className="mt-4">
           <VerifiedNote date={team.lastVerified} lang={lang} />
         </div>
