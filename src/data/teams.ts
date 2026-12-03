@@ -115,7 +115,7 @@ export const teams: Team[] = [
     color: "#222222",
     officialUrl: "https://www.ktwiz.co.kr",
     youtube: ytSearch("kt wiz 위즈TV"),
-    tickets: { vendor: ticketlink, url: TICKETLINK, open: null },
+    tickets: { vendor: ticketlink, url: "https://www.ticketlink.co.kr/sports/137/62", open: null },
     sections: {
       history: {
         ko: "2013년 창단해 2015년부터 1군에 참가한 KBO의 10번째 구단이에요.\n2021년 첫 한국시리즈 우승을 차지했어요. 2026 시즌에는 정규시즌 1위에 올랐고, 한국시리즈에서는 삼성에 져 준우승했어요.",
