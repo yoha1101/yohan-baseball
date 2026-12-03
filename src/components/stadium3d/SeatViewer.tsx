@@ -70,6 +70,89 @@ function buildZoneGeometry(m: StadiumModel, zone: Zone) {
   return g;
 }
 
+/** 관중석 바깥 정보: 각도별로 가장 바깥 관중석의 깊이와 높이 */
+function outerAt(m: StadiumModel, phi: number) {
+  let dr = 0;
+  let y = 0;
+  buildZones(m).forEach((z) => {
+    if (phi < z.phi[0] || phi > z.phi[1]) return;
+    const r = z.ring ?? TIERS[z.level];
+    if (r.dr1 > dr) dr = r.dr1;
+    if (r.y1 > y) y = r.y1;
+  });
+  return { dr, y };
+}
+
+/** 외관: 바깥 벽, 윗층 지붕(캐노피), 조명탑 */
+function addExterior(scene: THREE.Scene, m: StadiumModel) {
+  const { bowlCenter, bowlRadius } = geometry(m);
+  const at = (phi: number, dr: number, y: number) => {
+    const rad = (phi * Math.PI) / 180;
+    const r = bowlRadius(phi) + dr;
+    return [bowlCenter.x + r * Math.sin(rad), y, bowlCenter.z + r * Math.cos(rad)] as const;
+  };
+  const strip = (from: number, to: number, f: (phi: number) => [number, number, number, number] | null, color: number, opacity = 1) => {
+    const pos: number[] = [];
+    const idx: number[] = [];
+    let n = 0;
+    let prev = false;
+    for (let phi = from; phi <= to + 0.001; phi += 2) {
+      const v = f(phi);
+      if (!v) {
+        prev = false;
+        continue;
+      }
+      const [dr0, y0, dr1, y1] = v;
+      pos.push(...at(phi, dr0, y0), ...at(phi, dr1, y1));
+      if (prev) idx.push(n - 2, n, n - 1, n, n + 1, n - 1);
+      n += 2;
+      prev = true;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const mesh = new THREE.Mesh(
+      g,
+      new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, transparent: opacity < 1, opacity }),
+    );
+    mesh.raycast = () => {};
+    scene.add(mesh);
+  };
+
+  // 바깥 벽: 관중석 맨 뒤를 따라 바닥부터 세운다
+  strip(-180, 180, (phi) => {
+    const o = outerAt(m, phi);
+    return o.dr ? [o.dr + 0.5, 0, o.dr + 0.5, o.y + 3] : null;
+  }, m.dome ? 0x8a949c : 0xb9c1c7);
+
+  // 윗층을 덮는 흰 지붕: 바깥에서 안쪽으로 살짝 들린 판
+  if (m.canopy) {
+    const [a, b] = m.canopy;
+    strip(a, b, (phi) => {
+      const o = outerAt(m, phi);
+      if (!o.dr) return null;
+      return [o.dr + 1, o.y + 9, Math.max(0, o.dr - 13), o.y + 11];
+    }, 0xf2f4f5, 0.55);
+  }
+
+  // 조명탑
+  (m.lightTowers ?? []).forEach((phi) => {
+    const o = outerAt(m, phi);
+    const [x, , z] = at(phi, o.dr + 3, 0);
+    const h = Math.max(o.y, 15) + 22;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.2, h, 8), new THREE.MeshLambertMaterial({ color: 0xc7cdd2 }));
+    pole.position.set(x, h / 2, z);
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(8, 5, 1.5), new THREE.MeshBasicMaterial({ color: 0xfff3c4 }));
+    lamp.position.set(x, h, z);
+    lamp.lookAt(0, h - 10, -40);
+    [pole, lamp].forEach((o3) => {
+      o3.raycast = () => {};
+      scene.add(o3);
+    });
+  });
+}
+
 /** 좌우 폴 위치와, 중앙 펜스를 지나는 외야 곡선의 조절점 */
 function fence(m: StadiumModel) {
   const r = m.right / Math.SQRT2;
@@ -190,11 +273,12 @@ function buildScene(scene: THREE.Scene, m: StadiumModel) {
   glow.position.set(BOWL_CENTER.x, 24, BOWL_CENTER.z - br + 0.8);
   scene.add(glow);
 
+  addExterior(scene, m);
   if (!m.dome) return;
   // 돔 지붕 (높이 약 67m, 뼈대만 흐리게)
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(150, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.05, depthWrite: false }),
+    new THREE.MeshLambertMaterial({ color: 0xe8ecef, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }),
   );
   dome.scale.y = 0.45;
   dome.position.set(BOWL_CENTER.x, 0, BOWL_CENTER.z);

@@ -25,8 +25,12 @@ export type StadiumModel = {
   dome?: boolean;
   /** 2층 이상 관중석이 홈에서 몇 도까지 이어지는지 (기본 115°) */
   upperSpan?: number;
-  /** 관중석 외곽 모양 */
-  outline?: "round" | "octagon";
+  /** 관중석 외곽 모양. 숫자면 그 변 수의 각진 다각형 */
+  outline?: "round" | "octagon" | number;
+  /** 윗층을 덮는 지붕(캐노피)이 이어지는 각도 범위 */
+  canopy?: [number, number];
+  /** 지붕 없는 구장의 조명탑 위치 (각도) */
+  lightTowers?: number[];
   /** 외야 전광판 가로 길이 (m) */
   board?: number;
   /** 실제 좌석 배치도를 보고 그린 구역. 없으면 기본 구역을 만든다 */
@@ -39,15 +43,15 @@ export const BASE_PATH = 27.43;
 
 // 펜스 거리·층수는 공개 자료 기준의 대략값. 요한 검수 전
 export const MODELS: Record<string, StadiumModel> = {
-  jamsil: { left: 100, right: 100, center: 125, wall: [2.6, 2.6], levels: 3, homeSide: "1b", homeTeam: { ko: "LG·두산", en: "LG and Doosan" }, upperSpan: 135 },
+  jamsil: { left: 100, right: 100, center: 125, wall: [2.6, 2.6], levels: 3, homeSide: "1b", homeTeam: { ko: "LG·두산", en: "LG and Doosan" }, upperSpan: 135, lightTowers: [-150, -100, -40, 40, 100, 150] },
   gocheok: { left: 99, right: 99, center: 122, wall: [4, 4], levels: 4, homeSide: "1b", homeTeam: { ko: "키움", en: "Kiwoom" }, dome: true },
-  incheon: { left: 95, right: 95, center: 120, wall: [2.4, 2.4], levels: 4, homeSide: "1b", homeTeam: { ko: "SSG", en: "SSG" }, upperSpan: 100, board: 63 },
-  suwon: { left: 98, right: 98, center: 120, wall: [4, 4], levels: 3, homeSide: "1b", homeTeam: { ko: "KT", en: "KT" } },
-  daejeon: { left: 99, right: 95, center: 122, wall: [3.2, 8], levels: 3, homeSide: "1b", homeTeam: { ko: "한화", en: "Hanwha" } },
-  daegu: { left: 99.5, right: 99.5, center: 122.5, wall: [3.2, 3.2], levels: 3, homeSide: "3b", homeTeam: { ko: "삼성", en: "Samsung" }, outline: "octagon" },
-  changwon: { left: 101, right: 101, center: 122, wall: [3.3, 3.3], levels: 3, homeSide: "1b", homeTeam: { ko: "NC", en: "NC" } },
-  sajik: { left: 95.8, right: 95.8, center: 118, wall: [6, 6], levels: 2, homeSide: "1b", homeTeam: { ko: "롯데", en: "Lotte" }, upperSpan: 95 },
-  gwangju: { left: 99, right: 99, center: 121, wall: [3, 3], levels: 3, homeSide: "3b", homeTeam: { ko: "KIA", en: "KIA" } },
+  incheon: { left: 95, right: 95, center: 120, wall: [2.4, 2.4], levels: 4, homeSide: "1b", homeTeam: { ko: "SSG", en: "SSG" }, upperSpan: 100, board: 63, canopy: [-100, 100] },
+  suwon: { left: 98, right: 98, center: 120, wall: [4, 4], levels: 3, homeSide: "1b", homeTeam: { ko: "KT", en: "KT" }, canopy: [-112, 112] },
+  daejeon: { left: 99, right: 95, center: 122, wall: [3.2, 8], levels: 3, homeSide: "1b", homeTeam: { ko: "한화", en: "Hanwha" }, canopy: [-104, 104], outline: 10 },
+  daegu: { left: 99.5, right: 99.5, center: 122.5, wall: [3.2, 3.2], levels: 3, homeSide: "3b", homeTeam: { ko: "삼성", en: "Samsung" }, outline: "octagon", canopy: [-110, 110] },
+  changwon: { left: 101, right: 101, center: 122, wall: [3.3, 3.3], levels: 3, homeSide: "1b", homeTeam: { ko: "NC", en: "NC" }, canopy: [-92, 92], outline: 10 },
+  sajik: { left: 95.8, right: 95.8, center: 118, wall: [6, 6], levels: 2, homeSide: "1b", homeTeam: { ko: "롯데", en: "Lotte" }, upperSpan: 95, lightTowers: [-150, -95, -35, 35, 95, 150] },
+  gwangju: { left: 99, right: 99, center: 121, wall: [3, 3], levels: 3, homeSide: "3b", homeTeam: { ko: "KIA", en: "KIA" }, canopy: [-118, 118] },
 };
 
 export const getModel = (slug: string) => MODELS[slug];
@@ -68,12 +72,14 @@ export const geometry = (m: StadiumModel) => {
   const bowlCenter = { x: 0, z: -45 * scale };
   /** 각도별로 관중석이 시작되는 거리: 홈 뒤쪽은 가깝고 외야는 멀다 */
   const round = (phiDeg: number) => (76 - 12 * Math.cos((phiDeg * Math.PI) / 180)) * scale;
-  // 팔각형 구장(대구)은 45°마다 꺾이는 다각형으로 만든다
-  const octagon = (phiDeg: number) => {
-    const a = ((((phiDeg + 22.5) % 45) + 45) % 45) - 22.5;
-    return (round(phiDeg) * Math.cos((22.5 * Math.PI) / 180)) / Math.cos((a * Math.PI) / 180);
+  // 각진 구장(대구 팔각형, 창원·대전)은 일정 각도마다 꺾이는 다각형으로 만든다
+  const sides = m.outline === "octagon" ? 8 : typeof m.outline === "number" ? m.outline : 0;
+  const step = sides ? 360 / sides : 0;
+  const polygon = (phiDeg: number) => {
+    const a = ((((phiDeg + step / 2) % step) + step) % step) - step / 2;
+    return (round(phiDeg) * Math.cos(((step / 2) * Math.PI) / 180)) / Math.cos((a * Math.PI) / 180);
   };
-  const bowlRadius = m.outline === "octagon" ? octagon : round;
+  const bowlRadius = sides ? polygon : round;
   return { scale, bowlCenter, bowlRadius };
 };
 
