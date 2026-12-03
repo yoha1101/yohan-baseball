@@ -36,6 +36,10 @@ export const stadiums: Stadium[] = [
         ko: "잠실은 치킨, 버거부터 삼겹살 정식까지 먹거리가 다양했어요. 음식은 다회용기에 담아 주니까 다 먹고 반납함에 넣으면 돼요.\n1·2층 매장과 같은 브랜드 매장이 3층에도 있었어요.\n대체구장 매장 구성은 아직 발표되지 않았어요.",
         en: "Jamsil had a wide food choice, from fried chicken and burgers to a grilled pork belly set. Food comes in reusable containers. Drop them in the return bins when you're done.\nMany brands on the 1st and 2nd levels also had stands on the 3rd level.\nThe food lineup at the temporary ballpark hasn't been announced yet.",
       },
+      nearby: {
+        ko: "2호선 잠실새내역 3번 출구 쪽에 새마을전통시장(송파구 석촌호수로12길 24)이 있어요. 족발집과 곱창집이 모인 골목이 있고, 만두·닭강정·떡볶이 같은 포장 먹거리를 파는 가게가 많아요.\n잠실새내역 주변에는 식당과 술집이 모인 먹자골목이 있고, 늦게까지 여는 곳이 많아요.\n2호선으로 두 정거장인 잠실역 쪽에는 석촌호수와 롯데월드타워가 있어요.",
+        en: "Saemaeul Traditional Market (24 Seokchonhosu-ro 12-gil) is near Exit 3 of Jamsilsaenae Station on Line 2. It has an alley of pork-feet (jokbal) and beef-tripe (gopchang) restaurants, plus many takeout stalls selling dumplings, sweet-and-sour fried chicken and tteokbokki.\nThe streets around Jamsilsaenae Station are packed with restaurants and bars, many open late.\nTwo stops away on Line 2, Jamsil Station has Seokchon Lake and Lotte World Tower.",
+      },
       tips: {
         ko: "잠실 경기는 평일에도 매진되는 경우가 많았어요.\n잠실 더비 날에는 경기 2시간 전부터 구장 주변이 붐볐어요.",
         en: "Jamsil games often sold out, even on weekdays.\nOn Jamsil derby days, the area filled up about two hours before the game.",
@@ -73,6 +77,10 @@ export const stadiums: Stadium[] = [
         ko: "돔 안에는 식음료 매장이 15곳 있어요. 음식은 다회용기에 담아 주니까 다 먹고 구장 곳곳의 반납함에 넣으면 돼요.\n요기요 앱으로 미리 포장 주문하고, 픽업 알림이 오면 받을 수 있어요.\n대표 메뉴는 크림새우예요.",
         en: "There are 15 food and drink stands inside the dome. Food comes in reusable containers. Drop them in the return bins around the stands when you're done.\nYou can order ahead in the Yogiyo app and pick up when you get a notification.\nCream shrimp is Gocheok's signature ballpark snack.",
       },
+      nearby: {
+        ko: "돔 앞 거리에 식당이 모인 '고척 그라운드' 먹자골목이 있어요.\n돔 지하 1층에는 아트북 복합문화공간 '서울아트책보고'가 있고, 지하 2층에는 수영장이 있는 고척체육센터가 있어요.\n돔 바로 옆으로 안양천 산책로가 이어져요. 근처에 고척 아이파크몰도 있어요.",
+        en: "The street in front of the dome is lined with restaurants, known as \"Gocheok Ground\".\nThe dome's B1 level has Seoul Art Bookbogo, an art-book library and gallery, and B2 has a sports center with a pool.\nThe Anyangcheon stream walking path runs right beside the dome, and Gocheok IPARK Mall is nearby.",
+      },
       tips: {
         ko: "국내 유일의 돔구장이라 비가 와도 경기가 열려요.\n돔 안은 냉방을 해서 서늘할 수 있어요.\n구일역에서 오면 외야 쪽이 가깝고, 1·3루 내야석이라면 조금 더 걸어야 해요.",
         en: "It's Korea's only domed ballpark, so games go ahead even when it rains.\nThe dome is air-conditioned and can feel cool.\nComing from Guil Station, the outfield gates are closest. Infield seats on the first- or third-base side are a bit farther.",
@@ -106,6 +114,10 @@ export const stadiums: Stadium[] = [
         ko: "크림새우를 파는 매장이 여러 곳 있을 만큼 크림새우가 명물이에요. 회·초밥 매장, 4층 3루 쪽 피자 매장 등 먹거리 선택지가 넓어요.",
         en: "Cream shrimp is the local favorite, sold at several stands. There's also a sushi stand and a pizza stand on the 4th level, third-base side.",
       },
+      nearby: {
+        ko: "인천역(1호선) 앞에 차이나타운이 있고, 짜장면을 처음 판 곳으로 알려진 공화춘 자리에 짜장면박물관이 있어요.\n차이나타운 근처 신포국제시장은 닭강정으로 알려져 있어요.\n문학경기장에서 인천역까지는 지하철로 환승 포함 40분 안팎 걸려요.",
+        en: "Incheon's Chinatown is in front of Incheon Station (Line 1), with the Jajangmyeon Museum in the old Gonghwachun building, said to be where jajangmyeon (black-bean noodles) was first sold.\nSinpo International Market near Chinatown is known for dakgangjeong (sweet crispy fried chicken).\nIncheon Station is about 40 minutes from the ballpark by subway, including a transfer.",
+      },
       tips: {
         ko: "외야에 국내에서 가장 큰 전광판인 빅보드가 있어요.",
         en: "The outfield has the Big Board, the largest scoreboard in Korea.",
@@ -134,6 +146,10 @@ export const stadiums: Stadium[] = [
       food: {
         ko: "수원 명물 통닭과 만두를 구장 안에서 맛볼 수 있고, 2026 시즌에는 마라꼬치 매장도 새로 들어왔어요.",
         en: "You can try Suwon's famous fried chicken and dumplings inside the ballpark, and a mala skewer stand opened in 2026.",
+      },
+      nearby: {
+        ko: "유네스코 세계유산인 수원 화성이 구장에서 남쪽으로 가까워요. 장안문, 화서문 등 성곽을 따라 걸을 수 있어요.\n팔달문 근처에는 통닭집이 모인 '수원 통닭거리'가 있어요.",
+        en: "Suwon Hwaseong Fortress, a UNESCO World Heritage Site, is just south of the ballpark. You can walk along the walls past gates like Janganmun and Hwaseomun.\nNear Paldalmun gate, \"Suwon Chicken Street\" is lined with fried chicken restaurants.",
       },
       tips: {
         ko: "여름에는 응원석에 물을 뿌리는 워터 페스티벌이 열려요.\n장내 방송을 AI로 번역해주는 서비스가 있어요.",
@@ -168,6 +184,10 @@ export const stadiums: Stadium[] = [
         ko: "더본코리아와 함께 만든 푸드 거리가 있어서 대표 메뉴는 스테이크 플레이트예요.",
         en: "There's a food street built with The Born Korea. The steak plate is the signature dish.",
       },
+      nearby: {
+        ko: "대전 대표 빵집 성심당 본점이 중구 은행동에 있어요. 본점 주변에 케익부띠끄, 옛맛솜씨, 성심당문화원 같은 매장이 모여 있고, 대전역 안에도 매장이 있어요. 대표 메뉴는 튀김소보로예요.\n성심당 본점 근처에 대전중앙시장과 으능정이 문화의 거리가 있어요.",
+        en: "Sungsimdang, Daejeon's best-known bakery, has its main store in Eunhaeng-dong. Its cake shop, traditional sweets shop and culture center are nearby, and there's also a branch inside Daejeon Station. The signature item is the fried soboro bread (twigim soboro).\nDaejeon Central Market and Eunhaengjeong-i Culture Street are near the main store.",
+      },
       tips: {
         ko: "2026 시즌 좌석 점유율은 98%를 넘었어요.",
         en: "Seats were over 98% full in 2026.",
@@ -200,6 +220,10 @@ export const stadiums: Stadium[] = [
       food: {
         ko: "치킨, 분식, 버거 등 매장이 다양하고, 3루 쪽에 짬뽕만두 매장이 있어요.",
         en: "There's chicken, street food and burgers, and a jjamppong dumpling stand on the third-base side.",
+      },
+      nearby: {
+        ko: "대구는 막창(구운 소·돼지 곱창)으로 알려진 도시예요. 2호선 대공원역에서 가까운 수성구와 안지랑 곱창골목에 막창·곱창집이 많아요.\n도심에는 대구 최대 전통시장인 서문시장이 있고, 야시장이 열려요.",
+        en: "Daegu is known for makchang (grilled intestines). There are many makchang and gopchang places in Suseong-gu near the ballpark and in the Anjirang Gopchang Alley.\nDowntown, Seomun Market is Daegu's largest traditional market and hosts a night market.",
       },
       tips: {
         ko: "경기 중에 구장 외벽 조명이 삼성이 이기면 파란색, 지면 빨간색으로 바뀌어요.\n2026 시즌 초반 홈경기 45경기 중 36경기가 매진됐어요.",
@@ -234,6 +258,10 @@ export const stadiums: Stadium[] = [
         ko: "구장 앞 '마산 야구의 거리'에 식당과 가게가 모여 있어요.",
         en: "\"Masan Baseball Street\" in front of the ballpark is lined with restaurants and shops.",
       },
+      nearby: {
+        ko: "구장 앞에 '마산 야구의 거리'가 있어요. NC 창단 이후 식당, 카페, 술집이 모였어요.\n마산합포구 오동동에는 아귀찜 가게 약 20곳이 모인 '오동동 아구찜거리'가 있어요. 아귀찜은 1960년대 마산에서 시작된 음식이에요. 근처에 마산어시장도 있어요.",
+        en: "\"Masan Baseball Street\" in front of the ballpark has filled with restaurants, cafés and bars since NC was founded.\nIn Odong-dong, Masanhappo-gu, about 20 restaurants make up \"Odong-dong Agujjim Street\". Agujjim (spicy braised monkfish) started in Masan in the 1960s. Masan Fish Market is nearby.",
+      },
     },
   },
   {
@@ -258,6 +286,10 @@ export const stadiums: Stadium[] = [
       food: {
         ko: "소떡소떡 같은 간식과, 야구 배트 모양 탭으로 따라주는 생맥주 '동래라거'를 팔아요. 스마트폰으로 주문하는 매장도 있어요.",
         en: "Snacks like sotteok-sotteok (sausage and rice cake skewers) and Dongnae Lager, poured from bat-shaped taps, are sold here. Some stands take orders by smartphone.",
+      },
+      nearby: {
+        ko: "부산의 대표 음식으로는 돼지국밥과 밀면이 있어요.\n사직야구장 북쪽 동래구에는 동래온천과 동래파전으로 알려진 동래 일대가 있어요.\n자갈치시장과 국제시장은 남포동(1호선 자갈치역·남포역)에 있어요.",
+        en: "Busan's signature dishes include dwaeji-gukbap (pork and rice soup) and milmyeon (cold wheat noodles).\nJust north of the ballpark, Dongnae is known for its hot springs and Dongnae pajeon (scallion pancake).\nJagalchi Fish Market and Gukje Market are in Nampo-dong (Jagalchi and Nampo stations on Line 1).",
       },
       tips: {
         ko: "사직은 '세계에서 가장 큰 노래방'이라는 별명이 있어요. '부산 갈매기', '돌아와요 부산항에' 떼창과 주황색 비닐봉지 응원이 대표적이에요.",
@@ -287,6 +319,10 @@ export const stadiums: Stadium[] = [
       food: {
         ko: "구장 안 카페에서 야구공 모양 빵을 팔아요.",
         en: "The in-park café sells baseball-shaped bread.",
+      },
+      nearby: {
+        ko: "KTX 광주송정역 바로 앞에 '1913 송정역시장'이 있고, 근처에 떡갈비 식당이 모인 송정 떡갈비 거리가 있어요.\n광주 남구에는 근대 건축물이 남아 있는 양림동 역사문화마을이 있어요.",
+        en: "Right outside Gwangju Songjeong KTX Station is the \"1913 Songjeong Station Market\", and nearby is Songjeong Tteokgalbi Street, lined with grilled short-rib patty restaurants.\nYangnim-dong in Nam-gu is a historic neighborhood with preserved early-modern buildings.",
       },
     },
   },

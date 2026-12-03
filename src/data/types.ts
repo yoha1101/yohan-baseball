@@ -26,6 +26,7 @@ export type StadiumSectionKey =
   | "seats"
   | "rules"
   | "food"
+  | "nearby"
   | "tips";
 
 export type Stadium = {

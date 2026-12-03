@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/stadiums/[
   return { title: stadium.name[lang] };
 }
 
-const sectionOrder: StadiumSectionKey[] = ["access", "parking", "seats", "rules", "food", "tips"];
+const sectionOrder: StadiumSectionKey[] = ["access", "parking", "seats", "rules", "food", "nearby", "tips"];
 
 const mapLinks = (query: string) => {
   const q = encodeURIComponent(query);
